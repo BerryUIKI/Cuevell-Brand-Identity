@@ -1,0 +1,42 @@
+body{margin:0;font:14px var(--ui);color:var(--text);background:var(--bg);overflow:hidden}
+button,select,input,a{font:inherit;border:0;background:none;color:inherit;text-decoration:none}
+button,a,select{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 11px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:background .14s}
+button:hover,a:hover{background:var(--line)}
+svg{width:18px;height:18px}
+header,footer,nav,.float,.row{display:flex;align-items:center;gap:5px}
+header,footer{padding:0 16px;font-size:13px;height:48px;border-bottom:1px solid var(--line)}
+header img{margin-right:20px}
+strong,.float,aside,dialog{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+strong{padding:8px 14px;border-radius:10px;font-weight:500}
+span{flex:1}
+footer{position:absolute;bottom:0;width:100%;height:30px;color:var(--secondary);font-size:12px;border:0;border-top:1px solid var(--line)}
+i{background:#40b27a;width:7px;height:7px;border-radius:50%}
+nav{flex-direction:column;padding-top:16px;width:62px;gap:10px}
+nav button{height:40px}
+main{position:absolute;inset:48px 0 30px 62px;overflow:hidden;border-left:1px solid var(--line);background:radial-gradient(light-dark(#d4d4d4,#393939) .85px,transparent 1px) 0 0/20px 20px light-dark(#f5f5f5,#141414);user-select:none;touch-action:none}
+.float,aside{position:absolute;box-shadow:0 3px 14px #00000009,0 1px 3px #00000006;padding:5px;font-size:13px}
+#tools,form,#quick{left:50%;transform:translateX(-50%)}
+#tools,#switch{top:20px}
+#switch{left:20px}
+.active{background:light-dark(#eaf0ff,#232f50);color:var(--focus)}
+#zoom{right:20px;bottom:22px}
+form{bottom:34px;width:min(570px,65%);padding:10px!important;border-radius:20px}
+input{flex:1;min-width:0;font-size:15px;outline-color:var(--focus)}
+.primary{background:var(--text);color:var(--panel);border-radius:12px}
+.primary:hover{opacity:.8;background:var(--text)}
+form button{font-size:22px;width:38px;height:38px}
+select{background:var(--bg)}
+#world{position:absolute;transform-origin:0 0}
+.object{position:absolute;cursor:move;white-space:nowrap}
+.object.selected{outline:2px solid var(--focus);outline-offset:3px}
+.art{width:100%;height:100%;background:url(../chat/coast.png) left top/200% 200%;border-radius:5px;overflow:hidden;position:relative}
+.p1{background-position:right top}.p2{background-position:left bottom}.p3{background-position:right bottom}
+.title{position:absolute;bottom:0;padding:70px 32px 26px;color:white;background:linear-gradient(transparent,#17140e99);width:100%;font:76px Georgia;letter-spacing:-4px}
+.title small{display:block;font:11px var(--ui);letter-spacing:3px}
+.caption{position:absolute;bottom:calc(100% + 10px);color:var(--secondary);font-size:13px}
+.note{background:#f5e8c9;color:#352e20;padding:16px;white-space:normal;height:100%}
+[hidden]{display:none!important}
+body.focus header,body.focus nav,body.focus footer,body.immersive .float,body.immersive aside{display:none}
+body.focus main{inset:0}
+@media(max-width:1080px){#tools{left:auto;right:15px;transform:none}form{left:18px;transform:none}}
+@media(max-width:720px){#tools{top:76px}header a{display:none}form{width:calc(100% - 36px)}#zoom{bottom:105px}}
