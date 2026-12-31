@@ -49,3 +49,20 @@ output{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:48%}
 .line .photo{width:108px;aspect-ratio:1.5}
 .card h2{margin-bottom:12px}
 @media(max-width:1050px){.floating{left:52%;max-width:90vw;overflow:auto}}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:26px;margin-top:26px}
+#cards{display:grid;align-content:start;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:16px}
+.tile .photo{aspect-ratio:1.06}
+.tile.selected{outline:2px solid var(--focus);color:var(--text)}
+aside.card{margin:0;background:var(--bg);height:fit-content;position:sticky;top:0}
+aside .photo{margin:16px 0;aspect-ratio:1.1}
+aside button{width:100%;margin-top:10px;justify-content:center}
+.assetDetail{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr;gap:25px;margin-top:24px}
+.assetDetail>.photo{aspect-ratio:1;max-height:68vh;width:100%}
+.assetDetail .card{margin:0;align-self:start}
+.assetDetail h2,.assetDetail h3{margin-top:20px}
+.palette{margin:12px 0;gap:3px}
+.palette div{width:17%;height:48px;border-radius:6px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:9px;margin-top:18px}
+.refs .photo{aspect-ratio:1;width:100%;max-width:142px}
+dialog textarea{margin:14px 0;border:1px solid var(--line);padding:12px;border-radius:12px;font-size:14px}
+@media(max-width:850px){.assetDetail,.workspace{grid-template-columns:1fr}}
