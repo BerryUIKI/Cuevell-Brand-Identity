@@ -37,7 +37,7 @@ dialog{max-height:88vh}
 nav input{min-height:36px}
 @media(max-width:1050px){nav{width:192px}nav small{display:block}main{left:192px;padding:25px}.tiles{grid-template-columns:1fr 1fr}nav a{white-space:normal}}
 @media(max-width:760px){header a[href^="#"]{display:flex}nav{width:152px;padding:6px}main{left:152px}.tiles{grid-template-columns:1fr}}
-.banner .photo:before{top:110%}.copy small{color:white}.tile .photo:before{top:59%}
+.banner .photo:before{top:calc(50% + 25cqw)}.copy small{color:white}.tile .photo:before{top:59%}
 progress{width:100%;accent-color:var(--focus)} .tile p{margin:0} @media(max-width:790px){header a[href^="#"]{display:flex}}
 [data-density=Compact] .line{padding:8px 0}
 [data-density=Relaxed] .line{padding:21px 0}

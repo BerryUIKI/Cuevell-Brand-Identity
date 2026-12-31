@@ -71,8 +71,11 @@ with sync_playwright() as pw:
     go("appearance")
     p.select_option("main #theme","Dark")
     click("quick")
-    assert p.input_value("dialog #theme")=="Dark"
-    p.select_option("dialog #privacy","Local Only")
+    assert p.input_value("dialog #quick-theme")=="Dark"
+    p.select_option("dialog #quick-theme","Light")
+    assert p.input_value("main #theme")=="Light"
+    p.select_option("dialog #quick-theme","Dark")
+    p.select_option("dialog #quick-privacy","Local Only")
     click("accept")
     assert p.evaluate("s.privacy")=="Local Only"
     p.fill("#find","zoom")
@@ -95,5 +98,5 @@ with sync_playwright() as pw:
             assert p.eval_on_selector("main","el=>el.scrollWidth<=el.clientWidth+1"),route
             assert p.evaluate("document.querySelector('nav').getBoundingClientRect().right <= document.querySelector('.wrap').getBoundingClientRect().left")
             if route in ("packs","credits","appearance","privacy","about"):
-                if os.getenv("CAPTURE"): p.screenshot(path=f"{route}{width}.png")
+                if os.getenv("CAPTURE"): shot(f"{route}{width}")
     assert not errors,errors

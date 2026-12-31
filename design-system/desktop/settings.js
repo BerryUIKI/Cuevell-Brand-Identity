@@ -18,7 +18,7 @@ function applyPreferences(){
  root.dataset.accent=s.accent
  root.classList.toggle('still',!!s.motion)
  root.classList.toggle('contrast',!!s.contrast)
- $(".wrap")?$(".wrap").style.zoom=parseInt(s.zoom||100)/100:null
+ $(".wrap").style.zoom=parseInt(s.zoom||100)/100
 }
 const theme=()=>pref('theme','Theme',['System','Light','Dark'])
 const privacy=()=>pref('privacy','Privacy mode',['Standard','Privacy First','Local Only'],'Local Only blocks cloud requests without changing billing.')
@@ -32,7 +32,14 @@ const languages=['English','简体中文','繁體中文','日本語']
 section('language','Language & region','Box','',()=>card('Language',pref('language','Interface',languages,'This study previews preferences in English.')+pref('response','AI responses',['Match input',...languages])+pref('prompt','Prompt language',['Keep original',...languages]))+card('Region',pref('dates','Date format',['System','YYYY-MM-DD','DD/MM/YYYY'])))
 section('keys','Keyboard shortcuts','PanelsTopLeft','',()=>card('Shortcuts',pref('keys','Profile',['Desktop','Creative'])+row('Find a setting','Ctrl + ,')+row('Quick settings',s.keys==='Creative'?'Alt + Q':'Ctrl + Shift + ,')))
 section('notifications','Notifications','CircleUserRound','',()=>card('Delivery',alerts()+pref('native','System notifications')+pref('privatePreview','Hide preview text',true))+card('Schedule',pref('quiet','Quiet hours',['Off','22:00 – 08:00','20:00 – 07:00'])))
-act.quick=()=>modal('Quick settings',theme()+privacy()+alerts()+billingSummary()+b('go:general','All settings','primary'))
+act.quick=()=>{
+ modal('Quick settings',theme()+privacy()+alerts()+billingSummary()+b('go:general','All settings','primary'))
+ for(const input of dialog.querySelectorAll('input,select')){
+  input.dataset.pref=input.id
+  input.id='quick-'+input.id
+  input.closest('.line').querySelector('label').htmlFor=input.id
+ }
+}
 function indexSettings(){
  for(const id of Object.keys(settings)){
   const node=document.createElement('div')
@@ -41,7 +48,7 @@ function indexSettings(){
  }
 }
 document.addEventListener('change',event=>{
- const el=event.target,id=el.id
+ const el=event.target,id=el.dataset.pref||el.id
  if(!Object.hasOwn(defaults,id))return
  const value=el.type==='checkbox'?el.checked:el.value
  if(['privacy','native','telemetry','developer','labs','files','integration'].includes(id)){
@@ -51,6 +58,8 @@ document.addEventListener('change',event=>{
   act.accept=()=>update({[id]:value})
   return review('Review change',el.closest(".line").querySelector("label").textContent+' → '+value+' · Applies to this local profile.','accept')
  }
+ const peer=$('main #'+id)
+ if(peer&&peer!==el){if(peer.type==='checkbox')peer.checked=value;else peer.value=value}
  s[id]=value
  save()
  applyPreferences()
