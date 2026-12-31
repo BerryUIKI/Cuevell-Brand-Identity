@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuevell • Home</title><link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="home.css">
+<body>
+<header><img src="../../assets/mark-primary.svg" alt="Cuevell"><div id="tabs"></div><button data-do="new" data-icon="Plus" title="New tab"></button><div class="space"></div><button data-do="search" data-icon="Search">Search <kbd>Ctrl K</kbd></button><button data-do="tasks" data-icon="Layers">Tasks <b>1</b></button></header>
+<nav></nav>
+<main>
+<section id="home">
+<div class="row"><h1>Home</h1><button data-do="settings" data-icon="SlidersHorizontal">Customize</button></div>
+<div id="modes"></div>
+<div class="row heading"><h2>Continue creating</h2><select id="filter" aria-label="Filter creations"><option>All types</option><option>Chat</option><option>Native</option><option>Canvas</option><option>Work</option><option>Project</option></select><div class="space"></div><button data-do="grid" title="Grid" data-icon="Grid2X2"></button><button data-do="list" title="List" data-icon="List"></button><button data-do="all">View all →</button></div>
+<div id="recent"></div>
+<div id="projects"><div class="row heading"><h2>Projects</h2><div class="space"></div><button data-do="project" data-icon="Plus">New project</button></div><div id="folders"></div></div>
+<div id="discover"><div class="row heading"><h2>Discover</h2><span>From Cuevell</span></div><div id="ideas"></div></div>
+</section>
+<section id="detail" hidden></section>
+</main>
+<form id="composer">
+<div id="refs"></div><textarea rows="1" aria-label="Creative brief" placeholder="What would you like to create?"></textarea>
+<div class="row"><button type="button" data-do="attach" data-icon="Plus" title="Add reference"></button><select aria-label="Model" id="model"><option>Auto</option><option>FLUX.1 schnell</option><option>Local</option></select><select aria-label="Aspect ratio" id="ratio"><option>1:1</option><option>3:2</option><option>16:9</option><option>9:16</option></select><div class="space"></div><span id="hint">@ Reference &nbsp; / Command</span><button id="send" data-icon="ArrowUp" title="Open in Chat"></button></div></form>
+<footer><i></i> Local workspace <div class="space"></div> Concept preview · No API calls <button data-do="theme" title="Theme"></button></footer>
+<dialog><div class="row"><h2></h2><button data-do="close" title="Close" data-icon="X"></button></div><div id="body"></div></dialog>
+<input type="file" accept="image/*" multiple hidden id="files">
+<script src="icons.js"></script><script src="home.js"></script></body></html>
