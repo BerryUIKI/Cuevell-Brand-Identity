@@ -36,3 +36,4 @@ dialog.full{width:min(94vw,125vh);max-width:none}#body .pic{padding:0}
 @media(max-width:1180px){#history{position:absolute;right:0;inset-block:0;z-index:4;box-shadow:-10px 0 30px #0002}}
 @media(max-width:940px){#params{position:absolute;inset-block:0;z-index:4;box-shadow:10px 0 30px #0002}}
 aside textarea,dialog textarea{height:auto;min-height:88px}#history .pic:hover{outline:2px solid var(--focus)}
+#body .star{width:auto;font-size:20px}#body button:disabled{opacity:.5;cursor:not-allowed}.choice{border-bottom:1px solid var(--line)}.choice button{text-align:left}#body #types button{justify-content:center;padding:7px}#ref{overflow-wrap:anywhere}#body p{overflow-wrap:anywhere;white-space:pre-wrap}
