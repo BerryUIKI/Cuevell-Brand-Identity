@@ -32,12 +32,29 @@ with sync_playwright() as pw:
     assert "amber" in p.input_value("textarea")
     p.reload()
     p.evaluate("document.fonts.ready")
+    p.mouse.move(1,1)
     p.emulate_media(color_scheme="dark")
     p.screenshot(path="dark.png")
+    p.click("[data-do=theme]")
+    assert p.get_attribute("html","data-theme")=="light"
+    p.click("[data-do=theme]")
+    assert p.get_attribute("html","data-theme")=="dark"
+    p.click("[data-do=theme]")
+    p.click("[data-do='item:1']",button="right")
+    p.click("[data-do='pin:1']")
+    assert p.locator(".item").first.get_attribute("data-do")=="item:1"
+    p.click("[data-do='options:1']")
+    p.click("[data-do='remove:1']")
+    assert p.locator("[data-do='item:1']").count()==0
+    p.reload()
+    p.evaluate("document.fonts.ready")
+    p.evaluate("document.querySelector('main').scrollTop=9999")
+    p.screenshot(path="discover.png")
     for width,height in [(1280,720),(1024,768),(820,640)]:
         p.set_viewport_size({"width":width,"height":height})
         p.locator("#ideas button").last.scroll_into_view_if_needed()
         assert p.evaluate("document.querySelector('main').scrollWidth<=document.querySelector('main').clientWidth")
-        assert p.locator("#ideas button").last.bounding_box()["y"] < p.locator("form").bounding_box()["y"]
+        r=p.locator("#ideas button").last.bounding_box()
+        assert r["y"]+r["height"] < p.locator("form").bounding_box()["y"]
     assert not errors, errors
     browser.close()
