@@ -39,3 +39,13 @@ nav button{flex:none}
 output{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:48%}
 @media(max-width:1050px){nav button{font-size:0}nav small{display:none}}
 @media(max-width:800px){.controls input{display:none}}
+.floating{position:fixed;z-index:4;bottom:54px;left:calc(50% + 100px);transform:translateX(-50%);background:var(--text);color:var(--panel);padding:9px 13px 9px 20px;border-radius:18px;box-shadow:0 6px 28px #0003;flex-wrap:nowrap;white-space:nowrap}
+.floating button:hover{background:#8884}
+.wide{width:min(960px,90vw);max-height:95vh}
+.review{margin-top:14px;display:grid;place-items:center;background:var(--bg);border-radius:16px;padding:14px}
+.review .photo{width:min(100%,calc(59vh * var(--ratio)))}
+.bar button{font-size:14px}
+.bar [data-a^=rate]{font-size:20px;padding:4px}
+.line .photo{width:108px;aspect-ratio:1.5}
+.card h2{margin-bottom:12px}
+@media(max-width:1050px){.floating{left:52%;max-width:90vw;overflow:auto}}

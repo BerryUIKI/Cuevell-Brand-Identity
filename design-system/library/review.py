@@ -16,11 +16,32 @@ with sync_playwright() as pw:
     def click(a):
         p.locator('[data-a="'+a+'"]:visible').last.click()
     shot("media")
-    assert p.locator(".photo").count()==13
+    assert p.locator("main .photo").count()==13
     click("fold:0")
-    assert p.locator(".photo").count()==4
+    assert p.locator("main .photo").count()==4
     click("fold:0")
     for view in ("Grid","Masonry","List","Justified"):
         p.select_option("#view",view)
-        assert p.locator(".photo").count()==13
+        assert p.locator("main .photo").count()==13
+    assert not errors,errors
+    click("pick:0")
+    click("pick:1")
+    click("pick:5")
+    shot("selection")
+    click("collect")
+    click("collection")
+    assert p.locator("main .photo").count()==3
+    click("review")
+    p.keyboard.press("ArrowRight")
+    p.keyboard.press("5")
+    p.keyboard.press("p")
+    shot("review")
+    click("close")
+    click("rated")
+    assert p.locator("main .photo").count()==1
+    click("history")
+    shot("history")
+    click("inspectRun:0")
+    click("batchReview:0")
+    click("close")
     assert not errors,errors
