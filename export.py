@@ -25,7 +25,7 @@ for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
     glyphs[font.glyph_to_string(info.codepoint)].draw(
         TransformPen(pen, (scale, 0, 0, -scale, x, 78))
     )
-    x += pos.x_advance * scale - 6.75
+    x += pos.x_advance * scale - 5.7
 
 def export(name: str, width: int, height: int, body: str) -> str:
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
@@ -41,14 +41,19 @@ for variant, top, base, ink in [
     ("ink", "#111111", "#111111", "#111111"),
     ("reverse", "#FFFFFF", "#FFFFFF", "#FFFFFF"),
 ]:
-    mark = (f'<path fill="{top}" d="M0 58V40Q0 31 7 24L23 8Q31 0 42 0H99L73 26Q70 29 66 29H56Q53 29 49 31Z"/>'
-            f'<path fill="{base}" d="M0 62L29 46L51 61Q54 63 59 63H76L100 89H35Q27 89 20 82L4 68Q1 65 0 62"/>')
+    mark = (f'<path fill="{top}" d="M0 58V40Q0 31 7 24L23 8Q31 0 42 0H100L74 26Q71 29 67 29H56Q53 29 49 31Z"/>'
+            f'<path fill="{base}" d="M0 63L29 47L50 60Q53 62 57 62H68Q72 62 75 65L100 90H36Q28 90 21 83L4 67Q1 64 0 63"/>')
     export("mark-" + variant, 100, 90, mark)
     export("logo-" + variant, round(x + 5), 90, mark + f'<path fill="{ink}" d="{pen.getCommands()}"/>')
     if variant == "reverse":
         icon = export("icon", 144, 144, '<rect width="144" height="144" rx="34" fill="#0038FF"/>'
                       + '<g transform="translate(22 27)">' + mark + '</g>')
-        for size in (16, 24, 32, 48, 64, 128, 256, 512, 1024):
+        for size in (16, 20, 24, 32, 40, 48, 64, 128, 256, 512, 1024):
+            raster = icon
+            if size <= 24:
+                raster = icon.replace("0 58V40", "0 55V40").replace(
+                    "M0 63L29 47", "M0 66L29 50"
+                )
             (out / f"icon-{size}.png").write_bytes(
-                svg_to_bytes(svg_string=icon, width=size, height=size)
+                svg_to_bytes(svg_string=raster, width=size, height=size)
             )
