@@ -46,6 +46,7 @@ function activate(id){
   $('#tabs').innerHTML='<div class="tab '+(!t?'active':'')+'">'+btn('home','Home','House','Home')+'</div>'+tabs.map(x=>'<div class="tab '+(x===t?'active':'')+'">'+btn('tab:'+x.id,x.name,glyph[x.type],x.name.slice(0,22))+btn('closeTab:'+x.id,'Close tab','X')+'</div>').join('')
   all('nav button').forEach(b=>b.classList.toggle('active',b.dataset.do===(t?.type||'Home')))
   if(t)$('#detail').innerHTML=btn('home','Home','ArrowLeft','Home')+'<div class="heading"><span>'+t.type+' / Preview</span><h1>'+esc(t.name)+'</h1></div>'+(t.img!=null?art(t.img):'')+'<p>'+esc(t.brief||'Workspace preview · No generation or charges.')+'</p><div id="shared"></div>'
+  if(t)showRefs(t)
   $('main').scrollTop=t?0:homeScroll
   $('#tabs .active').scrollIntoView({block:'nearest'})
 }
@@ -116,3 +117,76 @@ document.addEventListener('keydown',e=>{
   if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='t'&&closed.length){e.preventDefault();openTab(closed.pop())}
 })
 paintTheme();render();activate('home')
+
+const draft=$('textarea')
+let refs=[]
+function updateDraft(){
+  $('#refs').innerHTML=refs.map((r,i)=>'<button type="button" data-do="detach:'+i+'">'+(r.url?'<img src="'+r.url+'" alt="">':art(r.img,'folder'))+esc(r.name)+icons.X+'</button>').join('')
+  draft.placeholder=refs.length?'What would you like to change?':'What would you like to create?'
+  draft.style.height='auto'
+  draft.style.height=Math.max(48,Math.min(draft.scrollHeight,120))+'px'
+  $('#send').disabled=!(draft.value.trim()||refs.length)
+}
+function addRef(r){
+  refs.push(r);updateDraft();draft.focus()
+}
+on('detach',id=>{
+  const [r]=refs.splice(id,1)
+  if(r.url)URL.revokeObjectURL(r.url)
+  updateDraft()
+})
+on('attach',()=>modal('Add reference',btn('upload','Upload','Upload','Choose images…')+['Media','Assets','Project'].map(k=>btn('pick:'+k,k,glyph[k],k)).join('')))
+on('upload',()=>$('#files').click())
+function choose(type,attach){
+  const set=type==='Project'?projects:type==='Templates'?ideas:type==='Assets'?[['Glass material',3],['Portrait lighting',5],['Peony palette',6]]:data.map(r=>[r.name,r.img])
+  modal(type,set.map(([n,img],i)=>'<button data-do="choose:'+i+'">'+art(img,'folder')+esc(n)+'</button>').join(''))
+  on('choose',id=>{
+    const [name,img]=set[id]
+    if(attach)addRef({name,img})
+    else if(type==='Project')commands.folder(id)
+    else if(type==='Templates')commands.idea(id)
+    else openTab({name,type,img,id:type+id})
+  })
+}
+for(const k of [...library,'Project'])on(k,()=>choose(k,false))
+on('pick',k=>choose(k,true))
+on('idea',id=>{
+  const [name,img]=ideas[id]
+  modal('Discover · '+name,art(img)+'<p>'+['Use soft side light to reveal the amber glass against a dark stone surface.','Paint an open summer hillside with soft clouds and winding paths.','Build a palette from the blue hour and warm cabin lights.'][id]+'</p>'+btn('useIdea','Use template','WandSparkles','Use template'))
+  on('useIdea',()=>{
+    draft.value=$('#body p').textContent
+    addRef({name,img})
+  })
+})
+function files(items){
+  for(const f of items)if(f.type.startsWith('image/'))addRef({name:f.name,url:URL.createObjectURL(f)})
+}
+$('#files').onchange=e=>{files(e.target.files);e.target.value=''}
+$('#composer').ondragover=e=>e.preventDefault()
+$('#composer').ondrop=e=>{e.preventDefault();files(e.dataTransfer.files)}
+draft.onpaste=e=>{if(e.clipboardData.files.length){e.preventDefault();files(e.clipboardData.files)}}
+draft.oninput=()=>{
+  if(draft.value==='@'||draft.value==='/'){
+    const char=draft.value;draft.value=''
+    if(char==='@')commands.attach()
+    else modal('Commands',btn('Templates','Templates','BookOpen','Browse templates')+btn('search','Search','Search','Search workspace')+btn('tasks','Tasks','Layers','Task Center'))
+  }
+  updateDraft()
+}
+draft.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#composer').requestSubmit()}
+}
+$('#composer').onsubmit=e=>{
+  e.preventDefault()
+  if(!draft.value.trim()&&!refs.length)return
+  const t={type:'Chat',name:draft.value.trim().slice(0,36)||'Image edit',brief:draft.value.trim(),refs,settings:$('#model').value+' · '+$('#ratio').value}
+  refs=[];draft.value='';updateDraft();openTab(t)
+}
+function showRefs(t){
+  if(!t.refs)return
+  $('#shared').innerHTML='<span>'+esc(t.settings)+' · Preview only · No API calls</span>'+t.refs.map(r=>r.url?'<img alt="'+esc(r.name)+'" src="'+r.url+'">':art(r.img)).join('')
+}
+updateDraft()
+new ResizeObserver(()=>{
+  $('main').style.bottom=$('#composer').hidden?'28px':($('#composer').offsetHeight+62)+'px'
+}).observe($('#composer'))
