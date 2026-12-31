@@ -1,0 +1,41 @@
+main{padding:32px clamp(22px,3vw,54px) 100px}
+nav{display:flex;flex-direction:column;gap:1px}
+nav small{margin:22px 12px 6px}
+nav button{margin:0;min-height:39px}
+nav .active,.selected,.selected:hover{background:var(--bluebg);color:var(--focus)}
+button svg{flex:none}
+button{font-size:13px}
+h1{font-size:30px}
+h2{font-size:19px}
+h3{font-weight:550}
+.row select{font-size:13px}
+.controls{padding:19px 0;border-bottom:1px solid var(--line);gap:5px}
+.controls input{width:90px;accent-color:var(--text);padding:0;border:none}
+.controls button{padding:8px 10px}
+.batch{margin:18px 0 11px;padding:3px 0;font-size:14px}
+.batch small{font-weight:400}
+.batch svg{width:14px;transform:rotate(90deg)}
+.collapsed svg{transform:none}
+.photo{position:relative;container-type:size;overflow:hidden;background:var(--hover);border-radius:11px;aspect-ratio:var(--ratio,1);min-width:0}
+.photo:before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(101cqw,101cqh);aspect-ratio:1;background:url(sirocco.png) var(--pos)/300% 300%}
+.coast:before{width:max(101cqw,151.5cqh);aspect-ratio:1.5;background-image:url(../chat/coast.png);background-size:200% 200%}
+.photo:hover:before{filter:brightness(.92)}
+.justified{display:flex;gap:9px;margin:0 0 9px}
+.justified .photo{flex:var(--ratio) 1 0%;padding:0}
+.photo .tick,.badge{position:absolute;font-size:12px;background:#161616b8;backdrop-filter:blur(5px);color:white;border-radius:7px;padding:4px 8px;bottom:9px;left:10px}
+.photo .tick{top:10px;bottom:auto;border:1px solid #fffd;padding:0;width:21px;height:21px;display:grid;place-items:center;opacity:0}
+.photo:hover .tick,.photo:focus-visible .tick,.photo.picked .tick{opacity:1}
+.photo.picked .tick{background:var(--blue)}
+.photo.picked{outline:2px solid var(--focus);outline-offset:2px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(var(--size,200px),1fr))}
+.grid .photo{aspect-ratio:1}
+.masonry{columns:var(--size);column-gap:10px}
+.masonry .photo{width:100%;margin-bottom:10px;break-inside:avoid}
+.item{width:100%;text-align:left;white-space:normal;justify-content:flex-start;padding:10px;gap:16px}
+.item .photo{width:78px;aspect-ratio:1.4;flex:none}
+.item svg{color:var(--secondary)}
+.empty{padding:60px 20px;text-align:center;color:var(--secondary)}
+nav button{flex:none}
+output{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:48%}
+@media(max-width:1050px){nav button{font-size:0}nav small{display:none}}
+@media(max-width:800px){.controls input{display:none}}
