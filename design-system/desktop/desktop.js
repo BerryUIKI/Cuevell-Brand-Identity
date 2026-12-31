@@ -21,7 +21,7 @@ const settings={},pages={},act={go,close:()=>dialog.close()}
 let page
 function render(){
  const id=location.hash.slice(1)
- page=pages[id]?id:'overview'
+ page=Object.hasOwn(pages,id)?id:'overview'
  const set=Object.hasOwn(settings,page),menu=set?settings:menus
  document.documentElement.dataset.theme=s.theme.toLowerCase()
  $('main').className=set?'settings':''
@@ -52,15 +52,14 @@ pages.explore=()=>title('Explore','Illustrative catalogs · No remote searches',
  '<input id="query" type="search" placeholder="Search names or capabilities" aria-label="Search models">'+(origin==='Cuevell Official'?tiles([0,1,2,3,4,5]):card(origin+' · Download preview',models.slice(1,4).map(([n,img],i)=>row('<div class="row">'+pic(img)+n+'</div>',b('download:'+i,'Review download'))).join('')))
 pages.mine=()=>title('My models','Current selection · '+models[s.model][0],b('picker','Quick picker'))+card('Favorites',s.favs.map(modelRow).join('')||'<p>Star a model in Explore.</p>')+card('Available',models.map((_,i)=>modelRow(i)).join(''))
 Object.assign(act,{
- picker:()=>modal('Choose a model',models.slice(0,3).map((m,i)=>row(m[0],b('select:'+i,s.model===i?'Selected':'Select'),m[2])).join('')+b('go:explore','Browse all models')),
- select:i=>{s.model=+i;save('Selected '+models[i][0]);go('mine')},
+ picker:()=>modal('Choose a model','<p>Image draft · 1536 × 1024 · One reference<br>Switching keeps your prompt and dimensions.</p>'+models.map((m,i)=>row(m[0],b('select:'+i,s.model===i?'Selected':'Select'),m[2])).join('')+b('go:explore','Browse all models')),
+ select:i=>{if(+i===3)return modal('Reference unsupported','<p>Still accepts text only. Your reference, prompt and 1536 × 1024 draft are unchanged.</p>'+b('picker','Choose another model'));s.model=+i;save('Selected '+models[i][0]);go('mine')},
  fav:i=>{s.favs=s.favs.includes(+i)?s.favs.filter(n=>n!==+i):s.favs.concat(+i);save();render()},
  model:i=>{s.detail=+i;go('model')}
 })
 pages.model=()=>{
  const i=s.detail||0,[name,img,desc,cost]=models[i]
- return title(name,'Cuevell Official · '+desc,b('go:explore','Browse all')+b('select:'+i,'Select model','primary'))+'<div class="assetDetail">'+pic(img)+card('Model overview',row('Generation','Text & image')+row('Reference images','Up to 4')+row('Resolution','512–2048 px')+row('Version','v1.2')+row('Estimated price',cost+' Credits / image')+'<p>Sample capabilities for layout review.</p>'+b('go:versions','Review versions'))+'</div>'
+ return title(name,'Cuevell Official · '+desc,b('go:explore','Browse all')+b('select:'+i,'Select model','primary'))+'<div class="assetDetail">'+pic(img)+card('Model overview',row('Generation',i===3?'Text only':'Text & image')+row('Reference images',i===3?'Unsupported':'Up to 4')+row('Resolution','512–2048 px')+row('Version','v1.2')+row('Estimated price',cost+' Credits / image')+'<p>Sample capabilities for layout review.</p>'+b('go:versions','Review versions'))+'</div>'
 }
 document.addEventListener('change',e=>{if(e.target.id==='origin'){origin=e.target.value;render()}})
 document.addEventListener('input',e=>{if(e.target.id==='query')all('.tile,.card .line').forEach(n=>n.hidden=!n.textContent.toLowerCase().includes(e.target.value.toLowerCase()))})
-render()

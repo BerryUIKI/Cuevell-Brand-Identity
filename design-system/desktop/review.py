@@ -1,7 +1,8 @@
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(channel="msedge")
+    browser=pw.chromium.launch(channel=os.getenv("BROWSER","msedge"))
     p=browser.new_page(viewport={"width":1440,"height":1000},color_scheme="light")
     p.set_default_timeout(3500)
     errors=[]
@@ -11,7 +12,7 @@ with sync_playwright() as pw:
         p.mouse.move(1,1)
         p.evaluate("document.fonts.ready")
         p.wait_for_timeout(170)
-        p.screenshot(path=name+".png")
+        if os.getenv("CAPTURE"): p.screenshot(path=name+".png")
     def click(a):
         p.locator(('dialog ' if p.is_visible('dialog') else '')+'[data-a="'+a+'"]:visible').first.click()
     def go(id):
@@ -28,4 +29,27 @@ with sync_playwright() as pw:
     click("select:1")
     shot("mine")
     assert p.locator("main .card").first.get_by_text("Form XL").count()==1
+    assert not errors,errors
+    go("packs")
+    click("pack:0")
+    click("enqueue")
+    click("pause:0")
+    assert p.get_by_text("Resume").is_visible()
+    click("pause:0")
+    go("engines")
+    click("setup")
+    click("managed")
+    go("addons")
+    click("addon")
+    click("stage")
+    go("versions")
+    p.select_option("#version","2.0")
+    click("pin")
+    assert "Blocked" in p.inner_text("main")
+    go("monitor")
+    go("explore")
+    click("model:3")
+    click("select:3")
+    assert "unsupported" in p.inner_text("dialog")
+    click("close")
     assert not errors,errors
