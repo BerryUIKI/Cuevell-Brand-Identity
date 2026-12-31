@@ -3,7 +3,9 @@
   <img src="assets/logo-primary.svg" width="300" alt="Cuevell">
 </picture>
 
-# Brand guidelines · 0.4
+# Brand guidelines · 1.0
+
+[Landscape PDF](Cuevell-Brand-Identity-1.0.pdf) · [Developer guide](DEVELOPERS.md)
 
 **Direct the work. Edit any detail.**
 
@@ -110,6 +112,8 @@ uv run --with fonttools --with uharfbuzz --with resvg-py python export.py
 python package_icons.py
 uv run --with fonttools --with uharfbuzz --with resvg-py python applications.py
 python contrast.py
+uv run --with fonttools --with uharfbuzz --with resvg-py python crops.py
+uv run --with reportlab --with fonttools --with resvg-py --with pypdf python book.py
 ~~~
 
 Keep the original vector paths and check small exports after each change. Compare the studies at 100% scale before release. The slogan and minimum sizes are working recommendations for this edition.
