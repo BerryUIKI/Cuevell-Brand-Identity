@@ -23,7 +23,6 @@ function render(){
  const id=location.hash.slice(1)
  page=Object.hasOwn(pages,id)?id:'overview'
  const set=Object.hasOwn(settings,page),menu=set?settings:menus
- applyPreferences()
  $('main').className=set?'settings':''
  all('header a').forEach(a=>a.classList.toggle('tab',a.hash===(set?'#general':'#overview')))
  const nav=$('nav'),pos=nav.scrollTop
@@ -31,6 +30,7 @@ function render(){
  nav.scrollTop=pos
  if(set)$('#find').oninput=e=>all('nav a,nav small').forEach(a=>a.hidden=!(a.textContent+' '+(a.hash?settingIndex[a.hash.slice(1)]:'')).toLowerCase().includes(e.target.value.toLowerCase()))
  $('main').innerHTML='<div class="wrap">'+pages[page]()+'</div>'
+ applyPreferences()
  $('main').scrollTop=0
 }
 window.onhashchange=render

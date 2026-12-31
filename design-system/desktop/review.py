@@ -78,3 +78,22 @@ with sync_playwright() as pw:
     p.fill("#find","zoom")
     assert p.locator('nav a:visible').count()==1
     assert not errors,errors
+    go("backup")
+    click("backup")
+    go("appearance")
+    p.select_option("main #theme","Light")
+    go("backup")
+    click("restorePrefs")
+    click("restoreNow")
+    assert p.evaluate("s.theme")=="Dark"
+    for width,theme in [(960,"Dark"),(1440,"Light")]:
+        p.set_viewport_size({"width":width,"height":900})
+        go("appearance")
+        p.select_option("main #theme",theme)
+        for route in p.evaluate("Object.keys(pages)"):
+            go(route)
+            assert p.eval_on_selector("main","el=>el.scrollWidth<=el.clientWidth+1"),route
+            assert p.evaluate("document.querySelector('nav').getBoundingClientRect().right <= document.querySelector('.wrap').getBoundingClientRect().left")
+            if route in ("packs","credits","appearance","privacy","about"):
+                if os.getenv("CAPTURE"): p.screenshot(path=f"{route}{width}.png")
+    assert not errors,errors

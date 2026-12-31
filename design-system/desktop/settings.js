@@ -4,6 +4,7 @@ function section(id,name,icon,group,body){
  pages[id]=()=>title(name)+body()
 }
 function pref(id,label,values=false,hint=''){
+ if(Array.isArray(values))allOptions[id]=values
  defaults[id]=Array.isArray(values)?values[0]:values
  const value=s[id]??defaults[id]
  const control=Array.isArray(values)?opts(id,values,value):
@@ -17,7 +18,7 @@ function applyPreferences(){
  root.dataset.accent=s.accent
  root.classList.toggle('still',!!s.motion)
  root.classList.toggle('contrast',!!s.contrast)
- $('main').style.zoom=parseInt(s.zoom||100)/100
+ $(".wrap")?$(".wrap").style.zoom=parseInt(s.zoom||100)/100:null
 }
 const theme=()=>pref('theme','Theme',['System','Light','Dark'])
 const privacy=()=>pref('privacy','Privacy mode',['Standard','Privacy First','Local Only'],'Local Only blocks cloud requests without changing billing.')
@@ -39,7 +40,6 @@ function indexSettings(){
   settingIndex[id]=node.textContent
  }
 }
-indexSettings()
 document.addEventListener('change',event=>{
  const el=event.target,id=el.id
  if(!Object.hasOwn(defaults,id))return
@@ -49,7 +49,7 @@ document.addEventListener('change',event=>{
   if(el.type==='checkbox')el.checked=previous
   else el.value=previous
   act.accept=()=>update({[id]:value})
-  return review('Review change',el.labels[0].textContent+' → '+value+' · Applies to this local profile.','accept')
+  return review('Review change',el.closest(".line").querySelector("label").textContent+' → '+value+' · Applies to this local profile.','accept')
  }
  s[id]=value
  save()
@@ -63,3 +63,39 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();act.quick()
  }
 })
+const accountActions=[
+ ['Sign out','Local projects remain accessible.'],
+ ['Reset local preferences','Keep projects and account access.'],
+ ['Remove Cuevell profile','Keep the unified identity and other services.'],
+ ['Delete unified account','Affects all linked services.']
+]
+section('account','Account','CircleUserRound','Identity & data',()=>card('Studio · Local profile',row('Unified identity','Sample creator','Credentials stay isolated by profile.')+row('CowBot',b('go:providers',s.linked?'Linked':'Manage')))+card('Account actions',accountActions.map(([name,desc],i)=>row(name,b('account:'+i,'Review'),desc)).join('')))
+section('privacy','Privacy & permissions','SlidersHorizontal','',()=>card('Data use',privacy()+pref('telemetry','Optional telemetry')+pref('integration','Library integration',false,'Read selected assets only.'))+
+ card('Work · Sirocco',pref('files','Read project files',false,'This project only. Export and spending require separate approval.')+row('Project memory',b('memory','Inspect'),'Visible only to this project.')))
+section('backup','Backup & restore','History','',()=>card('Local snapshot',row('Interface preferences',b('backup','Create snapshot'),'Browser preview · Excludes credentials, permissions, authorizations and media.')+(s.snapshot?row('Saved snapshot',b('restorePrefs','Validate'),esc(s.snapshot.date)):'<p>No snapshot yet.</p>')))
+section('updates','Updates','ArrowUp','System',()=>card('Stable channel',row('Desktop',b('upgrade','Review update'),s.upgraded?'1.1 · Restart pending':'1.0 · 1.1 available')+row('Managed engine',s.managed?s.pin||'2.1':'Not installed')+row('Catalog','2026.06')+(s.upgraded?b('rollback','Review rollback'):'')+'<p>Beta and Nightly are reserved.</p>'))
+section('diagnostics','Diagnostics','Search','',()=>card('On this device',row('Local checks',b('checks','Run checks'),'No logs or workspace content leave this device.')+row('GPU and storage',b('go:monitor','Resources'))))
+section('developer','Developer options & Labs','Box','',()=>card('Developer options',pref('developer','Developer mode',false,'Show local routing details.')+(s.developer?row('Current route',page):''))+card('Labs',pref('labs','Experimental features',false,'Independent of developer mode.')))
+section('about','About','Sparkles','',()=>card('<img src="../../assets/mark-primary.svg" width="48" alt=""> Cuevell',row('Desktop 1.0 · Stable','Build 100 · Preview')+row('Release notes',b('news','What’s New'))+row('Open source',b('licenses','Licenses'))+row('Support','<a href="https://github.com/BerryUIKI/Cuevell/issues">GitHub Issues ↗</a>'))+'<a href="https://berryuiki.com/">Created by BerryUIKI</a>')
+const portable=['theme','accent','density','zoom','motion','contrast','keys','dates','language','response','prompt']
+Object.assign(act,{
+ account:i=>review(accountActions[i][0],accountActions[i][1]+' Preview only. No account or data will change.','preview','Simulate'),
+ preview:()=>update({},'Preview complete · No account changes'),
+ memory:()=>modal('Sirocco memory',row('Visual direction','Warm limestone · Late afternoon')+row('Source','Approved brief · Sirocco only')),
+ backup:()=>update({snapshot:{date:new Date().toLocaleString(),values:Object.fromEntries(portable.map(k=>[k,s[k]??defaults[k]]))}}),
+ restorePrefs:()=>{
+  const values=s.snapshot.values
+  if(!values||!portable.every(k=>typeof defaults[k]==='boolean'?typeof values[k]==='boolean':allOptions[k]?.includes(values[k])))return modal('Invalid snapshot','Preferences unchanged.')
+  review('Snapshot validated','Replace interface preferences only. Permissions and billing stay unchanged.','restoreNow','Restore')
+ },
+ restoreNow:()=>update(Object.fromEntries(portable.map(k=>[k,s.snapshot.values[k]]))),
+ upgrade:()=>review('Desktop 1.1','Stage the sample update. Restart manually after saving your work.','stageUpdate','Stage update'),
+ stageUpdate:()=>update({upgraded:true}),
+ rollback:()=>review('Return to 1.0','Discard the staged version. Keep models and preferences.','discard'),
+ discard:()=>update({upgraded:false}),
+ checks:()=>modal('Local report',row('Runtime',s.managed?'Ready':'Optional · Not installed')+row('Billing route',blocked()?'Blocked':'Configured')+row('Network','No probe sent')),
+ news:()=>modal('What’s New','<p>Review local packs, choose a billing source and adjust settings from any Models view.</p>'+b('close','Skip')),
+ licenses:()=>modal('Licenses','<a href="../../LICENSE">Repository license ↗</a><p>Manrope, Geist and Geist Mono · SIL Open Font License</p>')
+})
+const allOptions={}
+indexSettings()
