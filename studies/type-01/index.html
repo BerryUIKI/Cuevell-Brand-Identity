@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Cuevell — Type study 01</title>
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope.ttf);font-weight:200 800}
+@font-face{font-family:Geist;src:url(fonts/geist.ttf);font-weight:100 900}
+@font-face{font-family:Mono;src:url(fonts/geistmono.ttf);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;background:#eee;font:16px Geist;color:#141414}main{margin:auto;width:1440px;padding:44px 64px;background:#fff;height:1060px;position:absolute;top:0;left:0;right:0}
+header,footer,.row,button,.logo{display:flex;align-items:center;justify-content:space-between}header,footer,small,.num{font:13px Mono;letter-spacing:.03em}header{padding-bottom:20px;border-bottom:1px solid #ccc}
+.logo{justify-content:start;font:800 90px Manrope;letter-spacing:-.075em;gap:19px}.logo svg{width:100px;height:90px}
+.hero{display:grid;grid-template-columns:42% 58%;align-items:center;height:246px}
+h1{font:740 57px/1.08 Manrope;letter-spacing:-.055em;margin:0 0 16px}p{margin:0;line-height:1.55}em{font-style:normal;color:#0038ff}
+.app{--bg:#fafafa;--panel:white;--muted:#666;--line:#dedede;--ink:#141414;--soft:#eee;--focus:#0038ff;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.dark{--bg:#111;--panel:#191919;--muted:#aaa;--line:#333;--ink:#fafafa;--soft:#292929;--focus:#86a3ff}
+.bar{height:68px;padding:0 25px;background:var(--panel);border-bottom:1px solid var(--line)}.bar .logo{font-size:25px;gap:8px}.bar svg{width:28px;height:26px}.dark use{color:white;--lower:white}
+nav{display:flex;gap:34px;height:100%;align-items:center;font-weight:500;color:var(--muted)}nav b{font-weight:600;color:var(--ink);line-height:66px;border-bottom:2px solid var(--focus)}
+button{color:inherit;background:var(--soft);border:0;padding:9px 16px;font:500 14px Geist;border-radius:9px;cursor:pointer}
+.workspace{display:grid;grid-template-columns:210px 1fr 320px;height:524px}aside,article{padding:26px 20px;background:var(--panel)}aside{border-right:1px solid var(--line)}article{border-left:1px solid var(--line)}
+small{display:block;color:var(--muted);font-size:12px;letter-spacing:.08em;margin:0 0 15px}aside div{padding:10px 12px;margin:2px 0;font-size:15px}.sel{background:var(--soft);border-radius:8px;font-weight:550}aside span{color:var(--muted);float:right;font:13px Mono}
+section{padding:24px 30px}h2{margin:0;font:570 23px Geist;letter-spacing:-.035em}.num{color:var(--muted)}#art{display:block;width:100%;height:390px;margin:18px 0 14px;border-radius:6px}
+article p,.field{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:15px;margin:8px 0 19px}.field{margin-bottom:12px}article .row{font-size:14px}.action{padding:14px;background:var(--ink);color:var(--panel);border-radius:9px;margin-top:20px;font-weight:550}footer{margin-top:36px;padding-top:20px;border-top:1px solid #ccc}
+</style>
+<svg width="0" height="0" style="position:absolute"><symbol id="c" viewBox="0 0 100 90"><path fill="currentColor" d="M0 58V40Q0 31 7 24L23 8Q31 0 42 0H99L73 26Q70 29 66 29H56Q53 29 49 31Z"/><path fill="var(--lower,#08086b)" d="M0 62L29 46L51 61Q54 63 59 63H76L100 89H35Q27 89 20 82L4 68Q1 65 0 62"/></symbol></svg>
+<main><header><span>CUEVELL &nbsp; / &nbsp; VISUAL IDENTITY</span><span>01 &nbsp; — &nbsp; TYPE & INTERFACE &nbsp; / &nbsp; DRAFT</span></header>
+<div class="hero"><div class="logo"><svg><use href="#c" color="#0038ff"/></svg>Cuevell</div><div><h1>Direct the work.<br>Edit <em>any detail.</em></h1><p>One workspace for your ideas, references and finished images.</p></div></div>
+<div class="app"><div class="row bar"><div class="logo"><svg><use href="#c" color="#0038ff"/></svg>Cuevell</div><nav>Chat<b>Native</b>Canvas &nbsp; | &nbsp; Work</nav><button></button></div>
+<div class="workspace"><aside><small>WORKSPACE</small><div class="sel">Media <span>128</span></div><div>Assets <span>24</span></div><div>Templates <span>08</span></div><small style="margin-top:38px">PROJECTS</small><div>Solar studies</div><div>Still life</div><div>New collection</div></aside>
+<section><div class="row"><h2>Solar studies</h2><div class="num">03 / 12</div></div>
+<svg id="art" viewBox="0 0 720 390" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f7eee0"/><stop offset="1" stop-color="#f6bd92"/></linearGradient><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ff7834"/><stop offset="1" stop-color="#eb250a"/></linearGradient></defs><rect width="720" height="390" fill="url(#sky)"/><circle cx="452" cy="167" r="123" fill="url(#sun)"/></svg>
+<div class="row num"><span>1536 × 832 px &nbsp; / &nbsp; PNG</span><span>Seed &nbsp; 004827</span></div></section>
+<article><small>GENERATION</small>Prompt<p>A vermilion sun above layered ink dunes, fine contour lines, warm ivory sky.</p>
+<div class="row">Model</div><div class="row field">FLUX.1 schnell <span>⌄</span></div>
+<div class="row field">Dimensions <span class="num">1536 × 832</span></div>
+<div class="row field">Steps <span class="num">04</span></div>
+<div class="row field">Seed <span class="num">004827</span></div>
+<div class="row action">Generate image <span>↗</span></div></article></div></div>
+<footer><span>01 &nbsp; MANROPE / DISPLAY</span><span>02 &nbsp; GEIST / INTERFACE</span><span>03 &nbsp; GEIST MONO / DATA</span><span>Aa &nbsp; 1Il &nbsp; 0123456789</span></footer></main>
+<script>
+const art=document.querySelector('#art')
+for(let j=0;j<3;j++)for(let i=0;i<150;i++){
+const t=i/150,y=170+75*j+i*1.6
+const d='M-10 '+y+' C210 '+(y-180+130*j+80*t)+' 340 '+(y+290-230*j-190*t)+' 730 '+(y-70+24*j)
+art.insertAdjacentHTML('beforeend','<path d="'+d+'V700H-10Z" fill="#151818" stroke="'+['#e6bc9d','#ca805c','#a19986'][j]+'" stroke-width=".75"/>')}
+const app=document.querySelector('.app'),btn=document.querySelector('button'),sys=matchMedia('(prefers-color-scheme:dark)')
+let mode=location.hash.slice(1)||'system'
+function paint(){app.classList.toggle('dark',mode==='dark'||mode==='system'&&sys.matches);btn.textContent='Theme · '+mode}
+btn.onclick=()=>{mode=({system:'light',light:'dark',dark:'system'})[mode];paint()};sys.onchange=paint;paint()
+</script></html>

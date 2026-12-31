@@ -1,0 +1,22 @@
+/* Cuevell v1.0. Paths resolve relative to this file. */
+@font-face{font-family:Manrope;src:url(studies/type-01/fonts/manrope.ttf);font-weight:200 800;font-display:swap}
+@font-face{font-family:Geist;src:url(studies/type-01/fonts/geist.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(studies/type-01/fonts/geistmono.ttf);font-weight:100 900;font-display:swap}
+:root {
+  --blue:#0038ff;
+  --deep:#08086b;
+  --ink:#111111;
+  --white:#ffffff;
+  --display:Manrope,system-ui,sans-serif;
+  --ui:Geist,system-ui,"Microsoft YaHei","PingFang SC",sans-serif;
+  --data:"Geist Mono",monospace;
+  color-scheme:light dark;
+  --bg:light-dark(#fafafa,#111111);
+  --panel:light-dark(#ffffff,#191919);
+  --text:light-dark(#141414,#fafafa);
+  --secondary:light-dark(#666666,#aaaaaa);
+  --line:light-dark(#dedede,#333333);
+  --focus:light-dark(#0038ff,#86a3ff);
+}
+[data-theme="light"]{color-scheme:light}
+[data-theme="dark"]{color-scheme:dark}
