@@ -3,7 +3,7 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const modes=['Generate','Edit','Upscale'],ratios=['1:1','3:2','2:3','16:9','Free']
 const models=[
  {name:'Studio XL',type:'Local',modes:[0,1]},
- {name:'Lightroom 2×',type:'Local',modes:[2]},
+ {name:'Detail 2×',type:'Local',modes:[2]},
  {name:'Prism',type:'Official',modes:[0,1,2]},
  {name:'Spectrum',type:'Custom API',modes:[0]}
 ]
@@ -51,7 +51,7 @@ function render(){
     $('#peer').onchange=e=>{peer=e.target.value.split(',').map(Number);render()}
     $('#cut').oninput=e=>$('.comparepic').style.setProperty('--cut',e.target.value+'%')
   }
-  $('#strip').innerHTML=view?b.images.map((img,i)=>pic(img,'focus:'+i,i===index)).join(''):'<span id="meta">'+models[b.model].name+' · '+b.w+' × '+b.h+' · Seed '+b.seed+'</span>'
+  $('#strip').innerHTML=view?b.images.map((img,i)=>pic(img,'focus:'+i,i===index)).join(''):'<span id="meta">'+models[b.model].name+ ' · '+(b.mode===2?'Upscale '+b.scale:b.w+' × '+b.h+' · Seed '+b.seed)+'</span>'
   $('#batches').innerHTML=batches.map((r,k)=>'<div class="row">'+button('batch:'+k,'Batch '+(batches.length-k))+'<small>'+r.images.length+' img</small></div><small>'+models[r.model].name+' · '+r.seed+'</small><div class="mini">'+r.images.map((img,i)=>pic(img,'historyImage:'+k+','+i,k===batch&&index===i)).join('')+'</div>').join('')
 }
 function apply(s){

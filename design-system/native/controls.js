@@ -60,3 +60,42 @@ Object.assign(actions,{
   role:i=>{reference={...pending,role:['Reference','Input','Mask','Style'][i]};controls()},
   experiment:()=>modal('Experiment · Planned','<p>Compare a matrix of models and steps with a fixed prompt, seed and resolution.</p><p>3 models × 3 step counts = 9 outputs. This feature is reserved for a later release.</p>'),
 })
+function runDemo(s){
+  modal('Preparing sample batch','<p>Simulating '+modes[s.mode]+' · '+models[s.model].name+'</p><progress></progress>'+button('close','Cancel'))
+  const progress=$("dialog progress")
+  setTimeout(()=>{
+    if(!$('dialog').open)return
+    $('dialog').close()
+    batches.unshift({...s,images:Array.from({length:s.qty},(_,j)=>(j+batches.length+1)%4)})
+    choose(0)
+    $('#history').scrollTop=0
+    if(innerWidth<=940)$('#params').hidden=true
+    $('#status').textContent='Sample batch ready'
+  },900)
+}
+actions.generate=()=>{
+  const s=snapshot()
+  if(mode&&reference?.role!=='Input')return refPicker()
+  if(mode!==2){
+    if(!s.prompt.trim())return editor()
+    for(const id of ['w','h','seed',...(model===0?['steps','cfg']:[])]){
+      const field=$('#'+id)
+      field.required=true
+      if(!field.validity.valid){
+        $('#params').hidden=false
+        if(field.closest('details'))field.closest('details').open=true
+        field.reportValidity()
+        return
+      }
+    }
+  }
+  if(model<2)return runDemo(s)
+  actions.confirmRun=()=>runDemo(s)
+  modal('Review cloud generation','<p>'+models[model].name+' · '+(model===2?'CowBot account':'Your provider key')+'</p><p>'+modes[mode]+' · '+qty+' images · '+$('#eta').textContent+'</p><p>Would send '+(mode===2?'scale':'prompt and settings')+(reference?' and '+esc(reference.name):'')+'.</p><p>Simulation only. Nothing will be sent or billed.</p>'+button('confirmRun','Simulate · Est. $'+(.06*qty).toFixed(2))+button('close','Cancel'))
+}
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('dialog').open&&!e.repeat){
+    e.preventDefault()
+    actions.generate()
+  }
+})
