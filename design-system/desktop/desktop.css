@@ -39,3 +39,11 @@ nav input{min-height:36px}
 @media(max-width:760px){header a[href^="#"]{display:flex}nav{width:152px;padding:6px}main{left:152px}.tiles{grid-template-columns:1fr}}
 .banner .photo:before{top:110%}.copy small{color:white}.tile .photo:before{top:59%}
 progress{width:100%;accent-color:var(--focus)} .tile p{margin:0} @media(max-width:790px){header a[href^="#"]{display:flex}}
+[data-density=Compact] .line{padding:8px 0}
+[data-density=Relaxed] .line{padding:21px 0}
+[data-accent=Pine]{--focus:light-dark(#10644e,#87daba)}
+[data-accent=Graphite]{--focus:var(--text)}
+.contrast{--secondary:var(--text);--line:light-dark(#777,#aaa)}
+.still *,.still *:before{transition:none!important}
+.settings select,dialog select{border:1px solid var(--line);background:var(--panel)}
+.settings label{cursor:pointer}

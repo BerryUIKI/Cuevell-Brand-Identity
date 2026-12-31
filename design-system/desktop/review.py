@@ -68,3 +68,13 @@ with sync_playwright() as pw:
     click("cap")
     assert p.evaluate("s.limit") == 520
     assert not errors,errors
+    go("appearance")
+    p.select_option("main #theme","Dark")
+    click("quick")
+    assert p.input_value("dialog #theme")=="Dark"
+    p.select_option("dialog #privacy","Local Only")
+    click("accept")
+    assert p.evaluate("s.privacy")=="Local Only"
+    p.fill("#find","zoom")
+    assert p.locator('nav a:visible').count()==1
+    assert not errors,errors

@@ -23,13 +23,13 @@ function render(){
  const id=location.hash.slice(1)
  page=Object.hasOwn(pages,id)?id:'overview'
  const set=Object.hasOwn(settings,page),menu=set?settings:menus
- document.documentElement.dataset.theme=s.theme.toLowerCase()
+ applyPreferences()
  $('main').className=set?'settings':''
  all('header a').forEach(a=>a.classList.toggle('tab',a.hash===(set?'#general':'#overview')))
  const nav=$('nav'),pos=nav.scrollTop
  nav.innerHTML=(set?'<input id="find" type="search" placeholder="Find a setting" aria-label="Find a setting">':'')+Object.entries(menu).map(([k,[t,i,g]])=>(g?'<small>'+g+'</small>':k==='packs'?'<small>Local AI</small>':'')+'<a href="#'+k+'" class="'+(page===k?'active':'')+'">'+(icons[i]||'')+t+'</a>').join('')
  nav.scrollTop=pos
- if(set)$('#find').oninput=e=>all('nav a,nav small').forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(e.target.value.toLowerCase()))
+ if(set)$('#find').oninput=e=>all('nav a,nav small').forEach(a=>a.hidden=!(a.textContent+' '+(a.hash?settingIndex[a.hash.slice(1)]:'')).toLowerCase().includes(e.target.value.toLowerCase()))
  $('main').innerHTML='<div class="wrap">'+pages[page]()+'</div>'
  $('main').scrollTop=0
 }
