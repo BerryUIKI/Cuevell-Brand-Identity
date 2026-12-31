@@ -21,9 +21,9 @@ def save(name: str, w: int, h: int, bg: str, body: str) -> None:
     (OUT / f"{name}.png").write_bytes(data)
 
 
-def sweep(x: int, y: int, scale: float, color: str, flow: bool) -> str:
+def sweep(x: int, y: int, scale: float, color: str, flow: bool, outer: bool = False) -> str:
     mark = logo("mark-ink", 0, 0, 1).replace('fill="#111111"', 'fill="none"')
-    if not flow:
+    if not flow or outer:
         mark = '<path fill="none" d="M0 58V40Q0 31 7 24L23 8Q31 0 42 0H100"/>'
     layers = []
     for i in range(34):
@@ -49,5 +49,20 @@ def studies() -> None:
         save(name, 1280, 640, PAPER, copy + art)
 
 
+def placements() -> None:
+    save("banner", 1600, 480, PAPER,
+         logo("logo-primary", 90, 114, 1.34)
+         + text(94, 316, "AI-native creative workspace", 39, INK, "geist", 450, -1)
+         + sweep(1050, -152, 13, BLUE, True, True))
+    save("poster", 1080, 1350, BLUE,
+         logo("logo-reverse", 70, 70, .78)
+         + text(64, 340, "Direct the work.", 116, "white", "manrope", 750, -6)
+         + text(64, 466, "Edit any detail.", 116, "white", "manrope", 750, -6)
+         + text(70, 562, "AI-NATIVE CREATIVE WORKSPACE", 21, "white")
+         + '<g transform="translate(1080 0) rotate(90)">'
+         + sweep(888, -170, 23, "white", True, True) + "</g>")
+
+
 if __name__ == "__main__":
     studies()
+    placements()
