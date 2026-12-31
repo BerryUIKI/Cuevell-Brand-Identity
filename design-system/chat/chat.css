@@ -32,3 +32,4 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}#results .primary,#content .p
 @media(max-height:800px){#thread{max-width:590px;padding-top:12px}.assistant{margin:12px 0}.user{padding:9px 13px}#composer{margin:5px auto 8px;padding:8px}}
 @media(prefers-color-scheme:dark){html:not([data-theme=light]) .assistant img{filter:brightness(0) invert(1)}}
 html[data-theme=dark] .assistant img{filter:brightness(0) invert(1)}
+#refs>.pic{width:64px;flex:none}#send:disabled{opacity:.42}#refs:empty{display:none}

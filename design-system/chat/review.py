@@ -16,4 +16,19 @@ with sync_playwright() as pw:
     page.click("#history [data-a='chat:1']")
     assert page.locator(".batch button").count()==1
     assert not errors, errors
+    page.click("#history [data-a='chat:0']")
+    page.fill("textarea","Edit the second image")
+    page.click("#send")
+    assert "V2" in page.inner_text("#refs")
+    page.select_option("#count",index=1)
+    page.click("#send")
+    assert page.is_visible("#popup")
+    page.click("[data-a=confirm]")
+    assert page.locator(".batch").count()==2
+    page.click("#results [data-a='pick:2']")
+    page.click("#results [data-a='branch:2']")
+    assert page.locator(".batch").count()==1
+    page.click("#history [data-a='chat:0']")
+    assert page.locator(".batch").count()==2
+    assert not errors, errors
     browser.close()
