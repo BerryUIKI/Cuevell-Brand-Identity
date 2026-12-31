@@ -76,10 +76,6 @@ def construction() -> None:
            + logo("logo-ink", 930, 775, .58))
 
 
-if __name__ == "__main__":
-    construction()
-
-
 def fan(x: int, y: int, scale: float, color: str) -> str:
     # Rotate nested outlines around the left shoulder of the C.
     mark = logo("mark-ink", 0, 0, 1).replace('fill="#111111"', 'fill="none"')
@@ -111,5 +107,17 @@ def campaign() -> None:
            + text(62, 1262, "Edit any detail.", 116, "#86a3ff", "manrope", 750, -6))
 
 
+def wallpapers() -> None:
+    for theme, background, foreground, mark in (
+        ("light", PAPER, BLUE, "primary"),
+        ("dark", "#0c0e16", "#5274ff", "reverse"),
+    ):
+        render(f"desktop-{theme}", 3840, 2160, background,
+               fan(1830, -295, 24, foreground)
+               + logo("logo-" + mark, 535, 1008, 1.6))
+
+
 if __name__ == "__main__":
+    construction()
     campaign()
+    wallpapers()
