@@ -53,3 +53,18 @@ with sync_playwright() as pw:
     assert "unsupported" in p.inner_text("dialog")
     click("close")
     assert not errors,errors
+    go("providers")
+    click("link")
+    click("toggleLink")
+    assert p.evaluate("s.payer")=="Cuevell Credits"
+    click("payer:1")
+    click("choose:1")
+    click("link")
+    click("toggleLink")
+    assert p.evaluate("blocked() && s.payer==='CowBot'")
+    go("credits")
+    click("limit")
+    p.select_option("#cap","520")
+    click("cap")
+    assert p.evaluate("s.limit") == 520
+    assert not errors,errors

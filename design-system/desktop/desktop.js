@@ -59,7 +59,7 @@ Object.assign(act,{
 })
 pages.model=()=>{
  const i=s.detail||0,[name,img,desc,cost]=models[i]
- return title(name,'Cuevell Official · '+desc,b('go:explore','Browse all')+b('select:'+i,'Select model','primary'))+'<div class="assetDetail">'+pic(img)+card('Model overview',row('Generation',i===3?'Text only':'Text & image')+row('Reference images',i===3?'Unsupported':'Up to 4')+row('Resolution','512–2048 px')+row('Version','v1.2')+row('Estimated price',cost+' Credits / image')+'<p>Sample capabilities for layout review.</p>'+b('go:versions','Review versions'))+'</div>'
+ return title(name,'Cuevell Official · '+desc,b('go:explore','Browse all')+b('select:'+i,'Select model','primary'))+'<div class="assetDetail">'+pic(img)+card('Model overview',row('Generation',i===3?'Text only':'Text & image')+row('Reference images',i===3?'Unsupported':'Up to 4')+row('Resolution','512–2048 px')+row('Version','v1.2')+billingSummary()+row('Cuevell list price',cost+' Credits / image')+'<p>Sample capabilities for layout review.</p>'+b('go:versions','Review versions'))+'</div>'
 }
 document.addEventListener('change',e=>{if(e.target.id==='origin'){origin=e.target.value;render()}})
 document.addEventListener('input',e=>{if(e.target.id==='query')all('.tile,.card .line').forEach(n=>n.hidden=!n.textContent.toLowerCase().includes(e.target.value.toLowerCase()))})
