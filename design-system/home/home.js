@@ -99,7 +99,7 @@ on('search',()=>{
 })
 all('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icons[b.dataset.icon]))
 $('nav').innerHTML=['Home',...modes,'Work','-',...library,'Project'].map(k=>k==='-'?'<hr>':btn(k,k,glyph[k])).join('')+'<div class="space"></div>'+btn('settings','Settings','Settings')
-$('#modes').innerHTML=modes.map((k,i)=>'<button class="mode" data-do="'+k+'">'+icons[glyph[k]]+'<div><h3>'+k+'</h3><span>'+['Create in conversation','Control every setting','Arrange and refine'][i]+'</span></div>'+icons.ArrowUpRight+'</button>').join('')
+$('#modes').innerHTML=[['Chat','Create in conversation'],['Canvas','Arrange and refine'],['Work','Start a task']].map(([k,description])=>'<button class="mode" data-do="'+k+'">'+icons[glyph[k]]+'<div><h3>'+k+'</h3><span>'+description+'</span></div>'+icons.ArrowUpRight+'</button>').join('')
 $('#ideas').innerHTML=ideas.map(([name,img],i)=>'<button data-do="idea:'+i+'">'+art(img)+'<strong>'+name+'</strong></button>').join('')
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-do]')

@@ -9,6 +9,8 @@ with sync_playwright() as pw:
     p.goto(Path("index.html").resolve().as_uri())
     p.evaluate("document.fonts.ready")
     p.screenshot(path="light.png")
+    assert p.locator("#modes h3").all_text_contents()==["Chat","Canvas","Work"]
+    assert p.locator("nav [data-do=Native]").is_visible()
     assert p.locator(".card").count()==8
     p.click('[data-do=list]')
     p.click('[data-do=all]')
