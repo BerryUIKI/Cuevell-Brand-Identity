@@ -20,3 +20,18 @@ with sync_playwright() as pw:
     assert p.inner_text("[data-a=fit]")=="120%"
     click("fit")
     assert not errors,errors
+    p.click('[data-id="0"]')
+    click("inspect")
+    shot("inspector")
+    click("hide")
+    p.keyboard.down("Shift")
+    p.click('[data-id="1"]')
+    p.keyboard.up("Shift")
+    click("frameAll")
+    click("layers")
+    shot("frame")
+    p.reload()
+    assert p.locator(".frame").count()==1
+    click("snap")
+    click("reset")
+    assert not errors,errors

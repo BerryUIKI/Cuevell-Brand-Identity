@@ -40,3 +40,25 @@ body.focus header,body.focus nav,body.focus footer,body.immersive .float,body.im
 body.focus main{inset:0}
 @media(max-width:1080px){#tools{left:auto;right:15px;transform:none}form{left:18px;transform:none}}
 @media(max-width:720px){#tools{top:76px}header a{display:none}form{width:calc(100% - 36px)}#zoom{bottom:105px}}
+#quick{top:82px}
+aside{right:16px;top:78px;width:245px;max-height:calc(100% - 210px);overflow:auto;padding:15px;z-index:3}
+aside button,dialog button{font-size:13px}
+aside>button{display:flex;width:100%;justify-content:flex-start}
+h3{margin:0 auto 0 0;font-size:15px}
+p,small{color:var(--secondary);line-height:1.6}
+aside .art{height:138px;margin:16px 0}
+aside hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.frame,.box,.ellipse{height:100%;border:2px solid var(--focus);padding:10px;color:var(--focus);background:#346aff10}
+.ellipse{border-radius:50%}
+.text{font:36px var(--display)}
+#marquee{position:absolute;background:#135aff14;border:1px solid var(--focus);pointer-events:none}
+dialog{color:var(--text);padding:22px;max-width:94vw}
+dialog::backdrop{background:#0007}
+dialog input{border:1px solid var(--line);padding:12px;border-radius:10px}
+.sample{width:154px;height:110px;padding:3px}
+#tools button{min-width:38px;font-size:16px}
+#tools button:nth-child(2){font-size:0}
+#tools button:nth-child(2):after{content:"";width:18px;height:18px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.7' d='M5 13V6a2 2 0 014 0v6-9a2 2 0 014 0v9-7a2 2 0 014 0v8-5a2 2 0 014 0v8a7 7 0 01-7 7c-4 0-6-1-8-4l-4-6q-1-4 3 0Z'/%3E%3C/svg%3E") center/contain}
+#exit{position:absolute;right:10px;top:10px;opacity:0}
+#exit:hover,#exit:focus{opacity:1;background:var(--panel)}
+body:not(.focus) #exit{display:none}
