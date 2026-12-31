@@ -82,3 +82,33 @@ with sync_playwright() as pw:
     shot("search")
     p.keyboard.press("Escape")
     assert not errors,errors
+    click("media")
+    click("pick:1")
+    click("pick:6")
+    click("bin")
+    click("move")
+    assert p.is_visible('[data-a="pick:1"]') and not p.is_visible('[data-a="pick:6"]')
+    p.emulate_media(color_scheme="dark")
+    click("storage")
+    shot("storage")
+    click("trash")
+    shot("trash")
+    click("restore:6")
+    click("omera")
+    click("connect")
+    click("allow")
+    shot("omera")
+    click("remote:6")
+    click("handoff")
+    click("close")
+    click("disconnect")
+    assert not p.is_visible('[data-a="remote:6"]')
+    p.reload()
+    assert p.is_visible('[data-a="pick:6"]')
+    for width in (960,1280):
+        p.set_viewport_size({"width":width,"height":800})
+        for route in ("media","history","assets","templates","storage","omera"):
+            click(route)
+            assert p.evaluate("document.querySelector('main').scrollWidth<=document.querySelector('main').clientWidth+1"),route
+    assert not errors,errors
+    browser.close()

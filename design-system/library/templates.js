@@ -42,6 +42,6 @@ Object.assign(actions,{templates:templatesPage,editor,
   }
   $('#query').oninput=list;$('#query').onkeydown=e=>{if(e.key==='Enter')$('#results button')?.click()};list();$('#query').focus()
  },
- find:key=>{const [a,i]=key.split('~');if(['ref','template'].includes(a)&&i!=='0')actions[a](i);else{panel.close();actions[a](i)}}
+ find:key=>{const [a,i]=key.split('~');if(a==='ref'||(a==='template'&&i!=='0'))actions[a](i);else{panel.close();actions[a](i)}}
 })
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!panel.open){e.preventDefault();actions.search()}})
