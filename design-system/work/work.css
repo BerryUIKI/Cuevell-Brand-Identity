@@ -77,3 +77,7 @@ progress{width:100%;accent-color:var(--focus);height:10px}
 .title{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .goal{overflow-wrap:anywhere;margin-top:8px;white-space:pre-wrap}
 @media(max-width:920px){.split{grid-template-columns:1fr}.side{margin-top:0}.title h1{font-size:26px}}
+.card label.line{border:none;padding:8px 0}
+.card hr{border:none;border-top:1px solid var(--line);margin:16px 0}
+#entry{margin:14px 0;border:1px solid var(--line);padding:10px;border-radius:12px}
+@media(max-height:850px){main{padding-top:26px}.hero{margin-top:0}.section{margin-top:22px}.card{padding:16px}.line{padding:11px 0}}

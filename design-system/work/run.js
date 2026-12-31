@@ -7,11 +7,16 @@ const total=()=>rates[s.strategy||'Balanced'][0]
 const chosen=()=>s.choice??1
 const labels=['Noon','Golden hour','Mist','Twilight']
 const phase=()=>s.state==='Completed'?5:s.note?3:2
-const spent=()=>total()*[0,0,.32,.75,0,.94][phase()]
-const reserve=()=>s.state==='Running'?total()*.12:0
+const spent=()=>Math.round(total()*[0,0,32,75,0,94][phase()])/100
+const reserve=()=>s.state==='Running'?Math.round(total()*12)/100:0
+function stageCost(i){
+ const weights=[0,18,258,618,798,820]
+ const cents=n=>Math.round(total()*100*weights[n]/820)
+ return (cents(i+1)-cents(i))/100
+}
 function plan(){
  shell('plan',title('Review plan')+'<div class="split"><div><div class="card"><div class="row"><h2>Creative direction</h2><span></span>'+b('context','Context','Layers','outline')+'</div><p>'+s.refs.filter(Boolean).length+' sources · '+s.memory+' memory · '+s.mode+'</p><div class="row">'+s.refs.map((v,i)=>v?'<div class="blue">'+sources[i]+'</div>':'').join('')+'</div></div><div class="card"><h2>Five stages</h2>'+
- steps.map((t,i)=>row('<small>0'+(i+1)+'</small> '+t,'<div class="cost">'+money([.18,2.4,3.6,1.8,.22][i]*total()/8.2)+'</div>')).join('')+
+ steps.map((t,i)=>row('<small>0'+(i+1)+'</small> '+t,'<div class="cost">'+money(stageCost(i))+'</div>')).join('')+
  '<small>Illustrative estimates · Planning uses a local sample.</small></div></div>'+
  '<div class="card side"><h2>Run settings</h2>'+select('strategy',Object.keys(rates),s.strategy)+row('Estimated cost',money(total()))+row('Duration',rates[s.strategy||'Balanced'][1]+' min')+
  '<label class="line">Task cap <span></span>$<input id="cap" type="number" min="0" step=".01" value="'+s.cap+'"></label><small id="limit"></small><p>Budget approval covers this run only. Sharing is reviewed separately.</p>'+b('approve','Approve budget','Check','primary')+'</div></div>')
@@ -57,7 +62,7 @@ function delivery(){
 function startPlan(){
  const goal=$('#goal').value.trim()||initial.goal
  const mode=$('#mode').value
- const create=()=>{dialog.close();s={...structuredClone(initial),goal,mode,memory:s.memory,refs:s.refs};save('Local plan created');plan()}
+ const create=()=>{dialog.close();s={...structuredClone(initial),goal,mode,memory:draft.memory,refs:[...draft.refs]};save('Local plan created');plan()}
  if(s.state==='Draft')create()
  else{actions.replace=create;modal('Replace sample task?','<p>This prototype holds one editable task. Starting again clears its local history and approval.</p>'+b('replace','Replace sample'))}
 }

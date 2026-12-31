@@ -5,7 +5,7 @@ const art=i=>'<div class="art p'+i+'"></div>'
 const select=(id,list,value)=>'<select id="'+id+'" aria-label="'+id+'">'+list.map(t=>'<option '+(t===value?'selected':'')+'>'+t+'</option>').join('')+'</select>'
 const key='cuevell.work.01',dialog=$('dialog')
 const initial={goal:'Create a summer campaign for Sirocco using warm limestone, natural light and Mediterranean architecture.',mode:'Auto',memory:'Standard',refs:[true,true,false],state:'Draft',cap:10,log:[]}
-let s=structuredClone(initial),page='home'
+let s=structuredClone(initial),page='home',draft=structuredClone(initial)
 try{const raw=localStorage.getItem(key);if(raw)s=JSON.parse(raw)}catch{}
 function save(msg){
  if(msg)s.log.unshift(msg)
@@ -25,15 +25,15 @@ function shell(id,html){
 function home(){
  shell('home','<div class="hero">'+icons.Sparkles+'<h1>What are we working on?</h1><p>Start with a goal, or pick up where you left off.</p></div>'+
  '<div class="composer"><textarea id="goal" aria-label="Work goal" placeholder="Describe your goal, references and deliverables…"></textarea><div class="row">'+b('context','Context','Plus')+select('mode',['Guided','Auto','Autonomous'],s.mode)+'<span></span>'+b('plan','Plan work','ArrowUp','primary')+'</div></div>'+
- '<div class="row section"><h2>Recent work</h2><span></span>'+b('tasks','View all','ChevronRight')+'</div><div class="tiles">'+names.map((n,i)=>'<button class="tile" data-do="'+(i?'sample'+i:'resume')+'">'+art([1,0,3][i])+'<div><h3>'+n+'</h3><div class="row"><small>'+[s.state,'Completed','Scheduled'][i]+'</small><span></span>'+icons.ArrowUpRight+'</div></div></button>').join('')+'</div>')
+ '<div class="row section"><h2>Recent work</h2><span></span>'+b('tasks','View all','ChevronRight')+'</div><div class="tiles">'+names.map((n,i)=>'<button class="tile" data-do="'+(i?'sample'+i:'resume')+'">'+art([1,0,3][i])+'<div><h3>'+n+'</h3><div class="row"><small>'+[s.state,'Completed','Schedule preview'][i]+'</small><span></span>'+icons.ArrowUpRight+'</div></div></button>').join('')+'</div>')
 }
 const sources=['Sirocco · Brand brief','Coastal studies · 4 images','Archive · Editorial direction']
 function context(){
- modal('Task context','<p>Choose local references for this goal. No upload permission is granted.</p>'+sources.map((t,i)=>'<label class="line"><input type="checkbox" class="ref" '+(s.refs[i]?'checked':'')+'>'+t+'</label>').join('')+'<div class="row line">Long-term memory<span></span>'+select('policy',['Standard','Read only','Temporary'],s.memory)+'</div><p>Temporary skips long-term memory. Task records stay local.</p>'+b('apply','Apply to task','Check','primary'))
+ modal('Task context','<p>Choose local references for this goal. No upload permission is granted.</p>'+sources.map((t,i)=>'<label class="line"><input type="checkbox" class="ref" '+((page==='home'?draft:s).refs[i]?'checked':'')+'>'+t+'</label>').join('')+'<div class="row line">Long-term memory<span></span>'+select('policy',['Standard','Read only','Temporary'],(page==='home'?draft:s).memory)+'</div><p>Temporary skips long-term memory. Task records stay local.</p>'+b('apply','Apply to task','Check','primary'))
 }
 const actions={home,close:()=>dialog.close(),context,
  new:()=>{home();$('#goal').focus()},
- apply:()=>{s.refs=all('.ref').map(c=>c.checked);s.memory=$('#policy').value;save();dialog.close()},
+ apply:()=>{const target=page==='home'?draft:s;target.refs=all('.ref').map(c=>c.checked);target.memory=$('#policy').value;if(target===s)save();dialog.close()},
  theme:()=>{const d=document.documentElement.dataset;d.theme=({light:'dark',dark:'system'})[d.theme]||'light';$('[data-do=theme]').textContent=d.theme},
  sample1:()=>modal(names[1],art(0)+'<p>Completed study · Read-only sample</p>')}
 document.onclick=e=>{const a=e.target.closest('[data-do]')?.dataset.do;if(a)actions[a]?.()}
