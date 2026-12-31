@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 var(--ui);background:var(--panel);color:var(--text)}
+header,nav,button,form,.workspace{display:flex;align-items:center;gap:6px}
+header{height:48px;background:var(--bg);padding:0 14px;border-bottom:1px solid var(--line)}
+header img{margin-right:8px}
+nav{flex:1;overflow:auto;scrollbar-width:thin}
+button{border:0;border-radius:10px;background:none;cursor:pointer;color:inherit;font:500 13px var(--ui);padding:9px;white-space:nowrap}
+button:hover,.workspace.current{background:var(--panel);box-shadow:0 0 0 1px var(--line) inset}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.workspace{gap:0;color:var(--secondary);border-radius:10px}
+.current{color:var(--text)}
+svg{height:17px;width:17px}
+main,iframe{width:100%;height:calc(100dvh - 48px);border:0}
+dialog{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--panel);color:var(--text);width:min(480px,90vw)}
+dialog::backdrop{background:#0005}
+h2{flex:1;margin:0;font:720 22px var(--display)}
+section{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+section button{background:var(--bg);padding:15px;gap:12px}
+section svg{color:var(--focus)}
