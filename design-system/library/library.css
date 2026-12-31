@@ -66,3 +66,14 @@ aside button{width:100%;margin-top:10px;justify-content:center}
 .refs .photo{aspect-ratio:1;width:100%;max-width:142px}
 dialog textarea{margin:14px 0;border:1px solid var(--line);padding:12px;border-radius:12px;font-size:14px}
 @media(max-width:850px){.assetDetail,.workspace{grid-template-columns:1fr}}
+#library .photo{aspect-ratio:1.55}
+.workspace textarea,#query{width:100%;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;margin-top:12px;font:15px/1.7 var(--ui)}
+.workspace textarea{height:155px}
+#results{max-height:52vh;overflow:auto;margin-top:10px}
+#results button,dialog>button:not(.primary){width:100%;justify-content:flex-start;white-space:normal;text-align:left}
+#result{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+#place{width:58%}
+aside.card .photo+.photo{max-height:130px}
+h1,.card p,.tile h3{overflow-wrap:anywhere}
+.tile.selected:hover{color:var(--text)}
+.workspace button{white-space:normal}

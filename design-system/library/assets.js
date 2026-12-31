@@ -15,7 +15,7 @@ function cards(){
 }
 function library(){
  shell('assets',title('Assets',select('type',['All',...types],assetFilter)+button('addAsset','New asset','Plus','primary'))+'<div class="workspace"><div id="cards"></div><aside class="card" id="inspector"></aside></div>')
- $('#type').onchange=e=>{assetFilter=e.target.value;assetIndex=Math.max(0,assets().findIndex(a=>a.type===assetFilter));cards()}
+ $('#type').onchange=e=>{assetFilter=e.target.value;document.querySelector('#cards').replaceChildren();assetIndex=Math.max(0,assets().findIndex(a=>a.type===assetFilter));cards()}
  cards()
 }
 function detail(){
