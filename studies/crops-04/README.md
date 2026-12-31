@@ -1,6 +1,6 @@
 # Scale and crop · 0.4
 
-Compare the same headline at the same size. These are campaign studies only. The 0.2 masters and earlier studies remain intact.
+Compare the same headline at the same size. A, C and A+B are retained for brand applications. B remains available as an exploratory option because of the density of its intersections. The 0.2 masters and earlier studies remain intact.
 
 ![A · Outside shoulder](01-macro.png)
 ![B · Rotated contours](02-flow.png)

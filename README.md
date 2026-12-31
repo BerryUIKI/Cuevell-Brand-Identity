@@ -3,13 +3,26 @@
   <img src="assets/logo-primary.svg" width="300" alt="Cuevell">
 </picture>
 
-# Brand guidelines · 0.2
+# Brand guidelines · 0.4
 
 **Direct the work. Edit any detail.**
 
 Cuevell is an AI-native creative workspace for experienced creators. A creator can direct a campaign, pause to refine one image by hand and return that revision to the larger task. That freedom to change how you work is the idea behind the identity.
 
 [Visual specimen](index.html) · [Vector and raster assets](assets) · [Design tokens](tokens.css) · [Light study](studies/type-01/light.png) · [Dark study](studies/type-01/dark.png)
+
+## Choosing a graphic
+
+Use one composition per surface. Keep the full signature intact and crop only the supporting artwork. The product canvas stays neutral.
+
+| Treatment | Use it when | Example |
+| --- | --- | --- |
+| C · Solid crop | A small or brief impression needs instant recognition. Keep both planes and the white seam visible. | [Launch artwork](studies/crops-04/03-solid.png) |
+| A · Macro crop | A page needs generous space around a headline. Let the outer shoulder run off the edge. | [Editorial layout](studies/crops-04/01-macro.png) |
+| A+B · Flowing shoulder | A wide or tall format needs movement without overlapping lines. | [Banner](studies/crops-04/banner.png) and [poster](studies/crops-04/poster.png) |
+| Original 0.2 fan | A large campaign image can carry a denser pattern. | [Social preview](applications/social.png) |
+
+Keep [B · Flow](studies/crops-04/02-flow.png) available for experiments. Check intersections at final size before reuse. The [seven-piece studies](studies/graphics-03/) remain in the archive. All treatments share the same master logo.
 
 ## Application library
 
