@@ -3,13 +3,30 @@
   <img src="assets/logo-primary.svg" width="300" alt="Cuevell">
 </picture>
 
-# Brand guidelines · 0.1
+# Brand guidelines · 0.2
 
 **Direct the work. Edit any detail.**
 
 Cuevell is an AI-native creative workspace for experienced creators. A creator can direct a campaign, pause to refine one image by hand and return that revision to the larger task. That freedom to change how you work is the idea behind the identity.
 
 [Visual specimen](index.html) · [Vector and raster assets](assets) · [Design tokens](tokens.css) · [Light study](studies/type-01/light.png) · [Dark study](studies/type-01/dark.png)
+
+## Application library
+
+![GitHub banner](applications/github.png)
+
+| Use | Raster | Vector |
+| --- | --- | --- |
+| Mark construction | [1440 × 900](applications/construction.png) | [SVG](applications/construction.svg) |
+| Repository banner | [1600 × 480](applications/github.png) | [SVG](applications/github.svg) |
+| Social preview | [1280 × 640](applications/social.png) | [SVG](applications/social.svg) |
+| Portrait poster | [1080 × 1350](applications/poster.png) | [SVG](applications/poster.svg) |
+| Light desktop | [3840 × 2160](applications/desktop-light.png) | [SVG](applications/desktop-light.svg) |
+| Dark desktop | [3840 × 2160](applications/desktop-dark.png) | [SVG](applications/desktop-dark.svg) |
+
+[Windows ICO](assets/cuevell.ico) · [macOS ICNS](assets/cuevell.icns) · [Original study](studies/type-01/archive)
+
+The two terminal tips now share the same right edge. Tracking opens by 1.05 units per glyph at the 90-unit master height. Keep the original studies for comparison. The campaign graphic repeats the C outline at successive angles. Keep it away from interface controls and body text. Use the vector for other sizes and inspect dense lines after scaling.
 
 ## 01 / The open C
 
@@ -29,7 +46,7 @@ Use the horizontal logo at first contact. Use the mark alone when the name is al
 
 - Let H be the height of the C. Leave at least H/4 on all four sides of the lockup. At H = 40 px, leave 10 px clear.
 - Recommended starting minimums are 120 px wide for the full logo and 24 px wide for the mark. Switch to the [app icon](assets/icon.svg) for smaller slots. Keep the existing inset.
-- Use the exact [16](assets/icon-16.png), [24](assets/icon-24.png), [32](assets/icon-32.png) or [48](assets/icon-48.png) pixel export at native scale. The seam is delicate at 16 px. Check on the target display. Never add a second rounded frame.
+- Use the exact [16](assets/icon-16.png), [24](assets/icon-24.png), [32](assets/icon-32.png) or [48](assets/icon-48.png) pixel export at native scale. At 16, 20 and 24 px the icon uses an 11-unit left seam. The standard master uses 5 units. Check on the target display. Never add a second rounded frame.
 - For print, proof the monochrome vector at actual size. On busy artwork, move the logo to a solid margin.
 
 ## 02 / Color
@@ -77,6 +94,8 @@ Open index.html locally for an offline specimen. Run the following from the repo
 
 ~~~sh
 uv run --with fonttools --with uharfbuzz --with resvg-py python export.py
+python package_icons.py
+uv run --with fonttools --with uharfbuzz --with resvg-py python applications.py
 python contrast.py
 ~~~
 
