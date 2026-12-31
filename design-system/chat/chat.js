@@ -23,11 +23,12 @@ function paint(){
   $('#name').textContent=t.name
   $('#tabs').innerHTML=opened.map(i=>'<div class="tab '+(i===current?'active':'')+'">'+btn('chat:'+i,chats[i].name)+btn('close:'+i,'×')+'</div>').join('')
   $('#history').innerHTML=btn('new','New chat','Plus','new')+'<small>Conversations</small>'+chats.map((c,i)=>'<button data-a="chat:'+i+'" class="'+(i===current?'active':'')+'">'+icons.MessageCircle+'<span>'+esc(c.name)+'</span></button>').join('')
-  $('#thread').innerHTML=t.turns.map((r,k)=>'<div class="user">'+(r.ref?photo(r.ref,'view:'+r.ref.id):'')+esc(r.ask)+'</div><div class="assistant"><img src="../../assets/mark-primary.svg" alt="Cuevell">'+esc(r.answer)+'</div><div class="batch '+(r.items.length===1?'single':'')+'">'+r.items.map(v=>photo(v,'view:'+v.id,v.id===active?'selected':'',r.items.length>1)).join('')+'</div><div class="info">'+esc(r.items[0].model)+' · '+r.items.length+' preview'+(r.items.length>1?'s':'')+' · '+r.items[0].ratio+'</div><div class="row actions">'+['Edit','Variation','Reference','Compare','More'].map((s,i)=>btn(s.toLowerCase()+':'+(r.items.find(v=>v.id===active)||r.items[0]).id,s,['WandSparkles','Sparkles','Bookmark','Layers','Ellipsis'][i])).join('')+'</div>').join('')||'<div class="empty"><h1>Start with an idea.</h1><p>Try a lighting study of a coastal courtyard.</p></div>'
+  $('#thread').innerHTML=t.turns.map((r,k)=>'<div class="user">'+(r.ref?photo(r.ref,'view:'+r.ref.id):'')+(r.masked?'<small>Mask attached</small>':'')+esc(r.ask)+'</div><div class="assistant"><img src="../../assets/mark-primary.svg" alt="Cuevell">'+esc(r.answer)+'</div><div class="batch '+(r.items.length===1?'single':'')+'">'+r.items.map(v=>photo(v,'view:'+v.id,v.id===active?'selected':'',r.items.length>1)).join('')+'</div><div class="info">'+esc(r.items[0].model)+' · '+r.items.length+' preview'+(r.items.length>1?'s':'')+' · '+r.items[0].ratio+'</div><div class="row actions">'+['Edit','Variation','Reference','Compare','More'].map((s,i)=>btn(s.toLowerCase()+':'+(r.items.find(v=>v.id===active)||r.items[0]).id,s,['WandSparkles','Sparkles','Bookmark','Layers','Ellipsis'][i])).join('')+'</div>').join('')||'<div class="empty"><h1>Start with an idea.</h1><p>Try a lighting study of a coastal courtyard.</p></div>'
   $('.top [data-a=right]').innerHTML=icons.Images+' Creations · '+versions().length
   panel()
 }
 function switchChat(i){
+  if(innerWidth<=1150)$("#results").hidden=true
   current=Number(i);if(!opened.includes(current))opened.push(current)
   active=versions().at(-1)?.id;paint();restore()
   $('#feed').scrollTop=$('#feed').scrollHeight

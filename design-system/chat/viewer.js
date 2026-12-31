@@ -5,6 +5,7 @@ function restore(){
   for(const key of ['model','ratio','count'])$('#'+key).selectedIndex=t[key]||0
   $('#refs').innerHTML=t.ref?photo(t.ref,'view:'+t.ref.id)+btn('clear','V'+t.ref.id+' · '+names[t.ref.img]+' ×'):''
   $('#send').disabled=!promptBox.value.trim()
+  if(t.mask)$("#refs").insertAdjacentHTML("beforeend",btn("unmask","Mask ×"))
   if(!versions().length)$('#results').hidden=true
   if(innerWidth<=900)$('#history').hidden=true
 }
@@ -19,7 +20,9 @@ promptBox.onkeydown=e=>{
 function use(id,edit=false){
   if($('#viewer').open)$('#viewer').close()
   chat().ref=byId(id)
-  if(edit&&!chat().draft)chat().draft='Change the lighting to '
+  chat().mask=edit?chat().ref.mask:null
+  if(innerWidth<=1150)$("#results").hidden=true
+  if(edit&&!chat().draft)chat().draft=chat().mask?'Edit the masked area: ':'Change the lighting to '
   restore();promptBox.focus()
 }
 function addTurn(){
@@ -28,8 +31,8 @@ function addTurn(){
   const start=/sunset|golden|warm/i.test(ask)?1:/twilight|evening|blue hour/i.test(ask)?3:/mist|fog/i.test(ask)?2:ref?(ref.img+1)%4:0
   const items=Array.from({length:n},(_,i)=>({img:(start+i)%4,id:base+i+1,parent:ref?.id,model:$('#model').value,ratio:$('#ratio').value}))
   if(!t.turns.length)t.name=ask.slice(0,32)
-  t.turns.push({ask,ref,items,answer:'Sample preview · '+(ref?'Based on V'+ref.id+'. ':'')+'The original stays in your library.'})
-  t.ref=null;t.draft='';active=base+1
+  t.turns.push({ask,ref,masked:!!t.mask,items,answer:'Sample preview · '+(ref?'Based on V'+ref.id+'. ':'')+'The original stays in your library.'})
+  t.mask=null;t.ref=null;t.draft='';active=base+1
   paint();restore();$('#feed').scrollTop=$('#feed').scrollHeight
 }
 $('#composer').onsubmit=e=>{
@@ -48,7 +51,8 @@ $('#composer').onsubmit=e=>{
 }
 Object.assign(actions,{
   confirm:addTurn,
-  clear:()=>{chat().ref=null;restore()},
+  unmask:()=>{chat().mask=null;restore()},
+  clear:()=>{chat().ref=null;chat().mask=null;restore()},
   ref:()=>modal('Choose a reference',versions().length?'<div class="mini">'+versions().map(v=>photo(v,'reference:'+v.id)).join('')+'</div>':'Start a lighting study to create your first reference.'),
   reference:id=>use(id),
   edit:id=>use(id,true),
@@ -96,6 +100,11 @@ function openViewer(id,compare=false){
     else{dx+=e.clientX-drag[0];dy+=e.clientY-drag[1];transform()}
     drag=[e.clientX,e.clientY]
   }
+  if(!comparing&&v.mask){
+    const img=new Image(),canvas=$("canvas")
+    img.onload=()=>canvas.getContext("2d").drawImage(img,0,0)
+    img.src=v.mask
+  }
   stage.onlostpointercapture=()=>drag=null
 }
 function stroke(e,start){
@@ -104,6 +113,7 @@ function stroke(e,start){
   ctx.lineCap='round';ctx.lineWidth=34;ctx.strokeStyle='#416bff'
   if(start){ctx.beginPath();ctx.moveTo(x,y)}
   ctx.lineTo(x+.01,y);ctx.stroke()
+  byId(active).mask=c.toDataURL()
 }
 function transform(){
   $('.sheet').style.transform='translate('+dx+'px,'+dy+'px) scale('+zoom+')'
@@ -120,7 +130,7 @@ Object.assign(actions,{
   prev:()=>step(-1),next:()=>step(1),plus:()=>scale(.25),minus:()=>scale(-.25),
   reset:()=>{zoom=1;dx=dy=0;transform()},
   mask:()=>{masking=!masking;$('[data-a=mask]').classList.toggle('paint',masking);$('.stage').style.cursor=masking?'crosshair':'grab'},
-  erase:()=>$('canvas').getContext('2d').clearRect(0,0,768,512)
+  erase:()=>{byId(active).mask=null;$('canvas').getContext('2d').clearRect(0,0,768,512)}
 })
 viewer.onkeydown=e=>{
   if(e.target.matches('input,select'))return

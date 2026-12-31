@@ -50,4 +50,20 @@ with sync_playwright() as pw:
     assert "V3" in page.inner_text("#viewer strong")
     page.keyboard.press("Escape")
     assert not errors, errors
+    page.click("#thread [data-a='view:2']")
+    page.click("#viewer [data-a='edit:2']")
+    assert "Mask" in page.inner_text("#refs")
+    page.fill("textarea","Warm the masked area")
+    page.click("#send")
+    assert "Mask attached" in page.inner_text("#thread")
+    for width in [1280,1024,820]:
+        page.set_viewport_size({"width":width,"height":720})
+        page.reload()
+        assert page.is_visible("#results")== (width>1150)
+        if width<=1150:
+            page.click(".top [data-a=right]")
+            page.click("#results [data-a='edit:2']")
+            assert not page.is_visible("#results")
+        assert page.evaluate("document.querySelector('#center').scrollWidth<=document.querySelector('#center').clientWidth")
+    assert not errors, errors
     browser.close()

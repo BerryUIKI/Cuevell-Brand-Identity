@@ -41,3 +41,5 @@ html[data-theme=dark] .assistant img{filter:brightness(0) invert(1)}
 .sheet canvas{opacity:.65}#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}#split{position:absolute;left:var(--split);height:100%;width:2px;background:white}
 .controls{justify-content:center;flex-wrap:wrap}#viewer select,.controls button{background:#292929;color:white;padding:9px 14px}#viewer option{background:#292929}
 .controls button:hover,.controls button.paint{background:#0038ff}.controls button:last-child{background:white;color:#111}
+@media(max-width:1150px){#results{box-shadow:-18px 0 54px #0002}}
+#refs>.pic{padding:0}
