@@ -78,3 +78,38 @@ def construction() -> None:
 
 if __name__ == "__main__":
     construction()
+
+
+def fan(x: int, y: int, scale: float, color: str) -> str:
+    # Rotate nested outlines around the left shoulder of the C.
+    mark = logo("mark-ink", 0, 0, 1).replace('fill="#111111"', 'fill="none"')
+    steps = []
+    for i in range(64):
+        angle = i * .85 - 30
+        steps.append(f'<g transform="rotate({angle} 0 60) translate({i * 1.1} 0)"'
+                     f' stroke-width="{.24 + .003 * i:.3f}">{mark}</g>')
+    return (f'<g stroke="{color}" transform="translate({x} {y}) scale({scale})">'
+            + "".join(steps) + "</g>")
+
+
+def campaign() -> None:
+    render("github", 1600, 480, PAPER,
+           logo("logo-primary", 90, 114, 1.34)
+           + text(94, 316, "AI-native creative workspace", 39, INK, "geist", 450, -1)
+           + fan(910, -120, 7, BLUE))
+    render("social", 1280, 640, BLUE,
+           fan(779, -70, 6, "#ffffff")
+           + logo("logo-reverse", 72, 66, .66)
+           + text(68, 325, "Direct the work.", 86, "white", "manrope", 760, -4)
+           + text(68, 419, "Edit any detail.", 86, "white", "manrope", 760, -4)
+           + text(74, 567, "CUEVELL    /    AI-NATIVE CREATIVE WORKSPACE", 18, "white"))
+    render("poster", 1080, 1350, INK,
+           '<svg x="0" y="190" width="1080" height="789" overflow="hidden">' + fan(86, 0, 8, "#7b98ff") + "</svg>"
+           + logo("logo-reverse", 66, 64, .76)
+           + text(798, 108, "STUDY   /   01", 22, "white")
+           + text(62, 1140, "Direct the work.", 116, "white", "manrope", 750, -6)
+           + text(62, 1262, "Edit any detail.", 116, "#86a3ff", "manrope", 750, -6))
+
+
+if __name__ == "__main__":
+    campaign()
