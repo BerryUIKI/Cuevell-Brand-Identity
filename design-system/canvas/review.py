@@ -35,3 +35,27 @@ with sync_playwright() as pw:
     click("snap")
     click("reset")
     assert not errors,errors
+    p.dblclick('[data-id="0"]')
+    click("edit")
+    p.mouse.move(570,500)
+    p.mouse.down()
+    p.mouse.move(640,540,steps=8)
+    p.mouse.move(585,548,steps=8)
+    p.mouse.up()
+    p.fill("#instruction","Warm the stone by the pool")
+    shot("mask")
+    click("applyMask")
+    click("simulate")
+    assert p.locator(".object").count()==5
+    p.keyboard.press("Control+z")
+    click("lineage")
+    shot("lineage")
+    click("toggle")
+    p.emulate_media(color_scheme="dark")
+    shot("workflow")
+    click("run")
+    click("finish")
+    assert p.locator(".done").count()==4
+    click("back")
+    assert not errors,errors
+    browser.close()
