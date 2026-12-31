@@ -11,6 +11,14 @@
 <button id="preferences" title="Settings" aria-label="Settings"></button>
 </header>
 <main></main>
-<dialog aria-labelledby="heading"><form method="dialog"><h2 id="heading">Open workspace</h2><button aria-label="Close">×</button></form><section></section></dialog>
+<aside hidden role="status"><h1></h1><p></p><button id="recover">Try again</button></aside>
+<dialog id="welcome" aria-labelledby="intro">
+<img src="../assets/mark-primary.svg" alt="" width="38">
+<h2 id="intro">Welcome to Cuevell</h2>
+<p>Start a conversation, arrange a scene or plan a task. You can switch tabs without losing your draft.</p>
+<p>This local preview uses sample content. Closing a tab can discard unsaved changes. No uploads or charges.</p>
+<form method="dialog"><button>Skip</button><button autofocus>Explore Home</button></form>
+</dialog>
+<dialog id="switcher" aria-labelledby="heading"><form method="dialog"><h2 id="heading">Open workspace</h2><button aria-label="Close">×</button></form><section></section></dialog>
 <script src="home/icons.js"></script><script src="shell.js"></script>
 </html>

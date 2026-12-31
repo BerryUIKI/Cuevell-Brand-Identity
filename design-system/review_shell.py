@@ -19,6 +19,9 @@ with sync_playwright() as pw:
         page.locator("section").get_by_role("button", name=name, exact=True).click()
         return view(name)
 
+    page.click("#welcome button")
+    page.reload()
+    assert not page.is_visible("#welcome")
     home = view("Home")
     home.locator("#modes [data-do=Work]").click()
     view("Agent").locator("#goal").fill("Test draft")
@@ -37,5 +40,12 @@ with sync_playwright() as pw:
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
     page.get_by_label("Close Agent").click()
     assert not page.locator('iframe[title="Agent"]').count()
+    page.route("**/work/index.html*", lambda route: route.abort())
+    page.click("#places")
+    page.locator("section").get_by_text("Agent").click()
+    page.wait_for_selector("#recover:visible", timeout=8000)
+    page.unroute("**/work/index.html*")
+    page.click("#recover")
+    view("Agent")
     assert not errors, errors
     browser.close()

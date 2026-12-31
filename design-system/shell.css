@@ -17,3 +17,11 @@ h2{flex:1;margin:0;font:720 22px var(--display)}
 section{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 section button{background:var(--bg);padding:15px;gap:12px}
 section svg{color:var(--focus)}
+aside{position:fixed;inset:48px 0 0;text-align:center;background:var(--panel);padding-top:24vh}
+h1{font:700 26px var(--display)}
+p{color:var(--secondary)}
+#recover{margin:auto}
+#welcome h2{margin-top:16px}
+#welcome form{justify-content:flex-end;margin-top:24px}
+#recover,#welcome button:last-child{background:var(--text);color:var(--panel);padding:10px 18px}
+[hidden]{display:none!important}
