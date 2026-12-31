@@ -93,7 +93,7 @@ main.oncontextmenu=e=>{
  if(id!=null){e.preventDefault();pick(+id);update();actions.inspect()}
 }
 main.addEventListener('pointerdown',e=>{
- if(e.detail===2&&e.target.closest('[data-id]')&&tool==='select'){
+ if(current()&&e.detail===2&&e.target.closest('[data-id]')&&tool==='select'){
   e.stopImmediatePropagation()
   current()?.img!=null?actions.view():actions.rename()
  }

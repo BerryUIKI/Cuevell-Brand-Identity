@@ -48,7 +48,7 @@ main.onwheel=e=>{
  if(e.target.closest('aside'))return
  e.preventDefault()
  const r=main.getBoundingClientRect()
- if(e.deltaX&&!e.ctrlKey){x-=e.deltaX;y-=e.deltaY;transform()}
+ if(!e.ctrlKey&&(e.deltaX||Math.abs(e.deltaY)<40)){x-=e.deltaX;y-=e.deltaY;transform()}
  else zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)
 }
 window.onresize=()=>fit()

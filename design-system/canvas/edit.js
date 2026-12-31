@@ -17,7 +17,7 @@ function update(commit=false){
  if(commit)save()
 }
 function side(type){
- if(panel.hidden&&main.clientWidth>1100){x-=114;transform()}
+ if(panel.hidden&&main.clientWidth>1100){x-=145;transform()}
  panel.hidden=false;panel.dataset.type=type
  const o=current()
  let body=''
@@ -55,7 +55,7 @@ function groupSelection(frame=false){
  update(true)
 }
 Object.assign(actions,{
- canvas:()=>{panel.hidden=true;selection=[];update();fit()},
+ canvas:()=>{panel.hidden=true;selection=[];tool="select";update();fit()},
  layers:()=>side('Layers'),inspect:()=>side('Inspector'),snap:()=>side('Snapshots'),hide:()=>{panel.hidden=true;fit()},
  close:()=>dialog.close(),snapshot:()=>{localStorage.setItem(key+'.snapshot',JSON.stringify(items));statusText('Snapshot saved')},
  recover:()=>{const raw=localStorage.getItem(key+'.snapshot');if(raw){checkpoint();restore(JSON.parse(raw))}else statusText('No snapshot yet')},
@@ -122,7 +122,7 @@ document.onkeydown=e=>{
  const k=e.key.toLowerCase()
  if(k==='escape'){actions.exit();actions.canvas();tool='select';update();return}
  if(k===' '){space=true;e.preventDefault();return}
- if(k==='tab'||k==='f11'){e.preventDefault();document.body.className=k==='tab'?document.body.className?'':'focus':document.body.classList.contains('immersive')?'':'focus immersive';fit();return}
+ if((k==='tab'&&e.target===document.body)||k==='f11'){e.preventDefault();document.body.className=k==='tab'?document.body.className?'':'focus':document.body.classList.contains('immersive')?'':'focus immersive';fit();return}
  const a=e.ctrlKey?{z:e.shiftKey?'redo':'undo',s:'save',d:'duplicate',g:e.shiftKey?'ungroup':'group',0:'actual'}[k]:{v:'select',h:'hand',r:'box',f:'frame',n:'note',t:'text',o:'ellipse',l:'lineage',delete:'remove','!':'fit','@':'selection'}[k]
  if(a){e.preventDefault();if(actions[a])actions[a]();else{tool=a;draw()}}
 }
