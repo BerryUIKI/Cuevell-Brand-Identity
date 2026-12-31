@@ -60,5 +60,20 @@ def compare() -> None:
              + motif(mode, 718, 90, .89))
 
 
+def placements() -> None:
+    save("banner", 1600, 480, PAPER,
+         logo("logo-primary", 92, 119, 1.32)
+         + text(96, 321, "AI-native creative workspace", 39, INK, "geist", 450, -1)
+         + motif("hybrid", 1040, 51, .75))
+    save("poster", 1080, 1350, "#101017",
+         logo("logo-reverse", 68, 66, .76)
+         + text(754, 108, "CUEVELL    /    03", 22, "white")
+         + motif("hybrid", 181, 205, 1.3, True)
+         + text(65, 1087, "Direct the work.", 116, "white", "manrope", 750, -6)
+         + text(65, 1210, "Edit any detail.", 116, SKY, "manrope", 750, -6)
+         + text(70, 1290, "AI-NATIVE CREATIVE WORKSPACE", 20, "white"))
+
+
 if __name__ == "__main__":
     compare()
+    placements()
