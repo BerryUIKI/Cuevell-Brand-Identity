@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuevell · Native</title><link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../home/home.css"><link rel="stylesheet" href="native.css">
+<body>
+<header><img src="../../assets/mark-primary.svg" alt="Cuevell"><a href="../home/index.html">Home</a><a href="../chat/index.html">Chat</a><div class="tab active"><button data-c="params" data-i="SlidersHorizontal">Native · The quiet coast</button></div><div class="space"></div><button data-c="experiment" data-i="Grid2X2">Experiment</button><button data-c="theme">System</button></header>
+<nav></nav>
+<div id="app">
+<aside id="params"><div class="scroll">
+<div class="row"><h2>Generation</h2><button data-c="params" data-i="PanelLeft" title="Collapse settings"></button></div>
+<div class="seg" id="modes"><button>Generate</button><button>Edit</button><button>Upscale</button></div>
+<label>Model</label><button class="field" data-c="models" data-i="Box"><strong id="modelName"></strong><span id="source"></span>⌄</button>
+<div id="writing"><div class="row"><label for="prompt">Prompt</label><button data-c="templates" data-i="BookOpen">Templates</button><button data-c="expand" data-i="Maximize2" title="Expand prompt"></button></div>
+<textarea id="prompt" rows="4" spellcheck="false">A sunlit Mediterranean courtyard, sculpted plaster arch framing the sea, olive tree, rippling reflections in the pool. Architectural photography.</textarea></div>
+<button data-c="ref" class="field" data-i="Plus" id="ref">Add reference</button>
+<div id="size"><label>Aspect ratio</label><div id="ratios" class="seg"><button>1:1</button><button>3:2</button><button>2:3</button><button>16:9</button><button>Free</button></div>
+<div class="row"><input id="w" aria-label="Width" type="number" min="64" max="8192"> × <input id="h" aria-label="Height" type="number" min="64" max="8192"><button data-c="swap" title="Swap dimensions">⇄</button></div></div>
+<div id="factor" hidden><label>Scale</label><select><option>2×</option><option>4×</option></select></div>
+<label>Quantity</label><div class="seg" id="qty"><button>1</button><button>2</button><button>3</button><button>4</button></div>
+<div id="seeds"><label for="seed">Seed</label><div class="row"><input id="seed" type="number" min="0" value="4827"><button data-c="random" title="Random seed">Random</button></div></div>
+<details id="advanced"><summary>Advanced</summary><label>Negative prompt<textarea id="negative" rows="2"></textarea></label><label>Steps<input type="number" min="1" max="100" value="24" id="steps"></label><label>CFG scale<input type="number" step=".5" value="6" id="cfg"></label></details>
+<details id="pro"><summary>Extensions</summary><label>Style adapter<select id="adapter"><option>None</option><option>Coastal film · LoRA</option></select></label></details>
+<button data-c="preset" data-i="Bookmark">Presets</button>
+</div><div class="run"><div class="row"><span id="cost"></span><span id="eta"></span></div><button id="go" data-c="generate"></button></div></aside>
+<div id="stage">
+<div class="row bar"><button data-c="params" data-i="SlidersHorizontal" title="Parameters"></button><div class="seg" id="views"><button data-i="Grid2X2">Grid</button><button data-i="Image">Single</button><button data-i="Layers">Compare</button></div><button data-c="history" data-i="History" title="History"></button></div>
+<div id="display"></div>
+<div id="strip"></div>
+<div class="row tools"><button data-c="full" data-i="Maximize2">Preview</button><button data-c="use" data-i="Images">Reference</button><button data-c="restore" data-i="History">Restore settings</button></div>
+</div>
+<aside id="history"><div class="row"><h3>History</h3><button data-c="history" title="Close history">×</button></div><div id="batches"></div></aside></div>
+<footer><i></i><span id="status">Ready</span><div class="space"></div>Local samples · No inference, uploads or charges</footer>
+<dialog><div class="row"><h2></h2><button data-c="close">×</button></div><div id="body"></div></dialog>
+<script src="../home/icons.js"></script><script src="native.js"></script><script src="controls.js"></script>
+</body></html>
