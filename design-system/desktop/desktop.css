@@ -1,0 +1,40 @@
+nav{width:230px;padding:14px;scrollbar-width:thin}
+nav small{margin-top:16px}
+nav a{flex:none;font-weight:450;font-size:13px;padding:8px 12px}
+nav a.active{color:var(--focus);background:var(--bluebg)}
+[hidden]{display:none!important}.photo:before{background-image:url(../library/sirocco.png)}main{left:230px;padding:34px 4% 60px}
+.wrap{max-width:1100px}
+.settings .wrap{max-width:852px}
+h1{font-size:32px}
+h2{font-size:20px}
+.banner{position:relative;border-radius:20px;overflow:hidden;margin:24px 0 28px;color:white;background:#203124}
+.banner .photo{aspect-ratio:auto;height:268px;filter:brightness(.91)}
+.banner .photo:before{background-position:50% 0}
+.banner .copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:30px;background:linear-gradient(90deg,#101727c9,transparent 72%)}
+.copy h2{font-size:40px;margin:6px 0}
+.copy p{color:#fff;margin-bottom:18px}
+.copy button{background:white;color:#151515}
+.tiles{margin:16px 0 26px}
+.tiles .tile .photo{aspect-ratio:1.75}
+.tile>.row{margin-top:auto}
+.thumb{width:78px;flex:none}
+.line .photo{width:72px}
+.line>div:first-child{flex:1;min-width:120px}
+.line p{font-size:13px;margin:3px 0 0;max-width:470px}
+dialog .line button{white-space:normal}
+h1+p{margin:6px 0 24px}
+.card{margin:18px 0}
+.card h2{margin-bottom:8px}
+.actions{display:flex;gap:8px;margin-top:20px;justify-content:flex-end}
+nav a svg{width:16px}
+.active{color:var(--focus)}
+input[type=checkbox]{appearance:none;width:39px;height:23px;border-radius:16px;background:var(--line);cursor:pointer;position:relative;padding:0}
+input[type=checkbox]:checked{background:var(--focus)}
+input[type=checkbox]:before{content:'';position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:var(--panel);transition:transform .15s}
+input[type=checkbox]:checked:before{transform:translateX(16px)}
+input[type=range]{accent-color:var(--focus)}
+dialog{max-height:88vh}
+nav input{min-height:36px}
+@media(max-width:1050px){nav{width:192px}nav small{display:block}main{left:192px;padding:25px}.tiles{grid-template-columns:1fr 1fr}nav a{white-space:normal}}
+@media(max-width:760px){header a[href^="#"]{display:flex}nav{width:152px;padding:6px}main{left:152px}.tiles{grid-template-columns:1fr}}
+.banner .photo:before{top:110%}.copy small{color:white}.tile .photo:before{top:59%}
