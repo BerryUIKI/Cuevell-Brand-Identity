@@ -28,14 +28,21 @@ function paint(){
   panel()
 }
 function switchChat(i){
-  if(innerWidth<=1150)$("#results").hidden=true
+  $("#results").hidden=innerWidth<=1150||!rememberOpen
   current=Number(i);if(!opened.includes(current))opened.push(current)
   active=versions().at(-1)?.id;paint();restore()
   $('#feed').scrollTop=$('#feed').scrollHeight
 }
 const actions={
   left:()=>$('#history').hidden=!$('#history').hidden,
-  right:()=>$('#results').hidden=!$('#results').hidden,
+  right:()=>{
+    const panel=$('#results')
+    panel.hidden=!panel.hidden
+    if(innerWidth>1150){
+      rememberOpen=!panel.hidden
+      try{localStorage.setItem('cuevell.creations',String(rememberOpen))}catch{}
+    }
+  },
   theme:()=>{theme=({system:'light',light:'dark',dark:'system'})[theme];document.documentElement.dataset.theme=theme;themeLabel()},
   pick:id=>{active=Number(id);paint();$('#thread .selected').scrollIntoView({block:'nearest'})},
   dismiss:()=>$('#popup').close(),
@@ -57,5 +64,7 @@ document.addEventListener('click',e=>{
   actions[a]?.(id)
 })
 $('#history').hidden=innerWidth<=900
-$('#results').hidden=innerWidth<=1150
+let rememberOpen=false
+try{rememberOpen=localStorage.getItem('cuevell.creations')==='true'}catch{}
+$('#results').hidden=innerWidth<=1150||!rememberOpen
 themeLabel();paint()

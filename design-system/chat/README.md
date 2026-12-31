@@ -1,6 +1,6 @@
 # Chat Creation · Interaction study 01
 
-Open index.html from the checkout. Keep the Home folder, root fonts and tokens alongside it. The sample thread opens its inspector for review. New chats start with it collapsed. A narrow window uses a drawer.
+Open index.html from the checkout. Keep the Home folder, root fonts and tokens alongside it. Creations starts closed. Desktop remembers an explicit toggle locally. Narrow drawers always start closed. New chats start with it collapsed. A narrow window uses a drawer.
 
 1. Choose Golden hour in Creations. Compare it with High noon and drag the slider. Use the arrow keys outside the slider to step through images.
 2. Switch to Single. Select Brush mask, paint on the image and choose Edit. The composer carries the reference and mask. Enter submits and Shift Enter adds a line.
