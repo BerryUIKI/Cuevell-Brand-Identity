@@ -33,3 +33,11 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}#results .primary,#content .p
 @media(prefers-color-scheme:dark){html:not([data-theme=light]) .assistant img{filter:brightness(0) invert(1)}}
 html[data-theme=dark] .assistant img{filter:brightness(0) invert(1)}
 #refs>.pic{width:64px;flex:none}#send:disabled{opacity:.42}#refs:empty{display:none}
+#viewer{width:100vw;height:100dvh;max-width:none;max-height:none;background:#111;color:#fafafa;border:none;border-radius:0;padding:16px 24px;color-scheme:dark;--hover:#333}
+#viewer[open]{display:grid;grid-template-rows:auto 1fr auto;gap:16px}
+.stage{display:grid;place-items:center;overflow:hidden;cursor:grab;touch-action:none;min-height:0;background:#181818;border-radius:16px}
+.sheet{position:relative;width:min(88vw,108vh);aspect-ratio:1.5;--split:50%}
+.sheet .pic,.sheet canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:0;pointer-events:none}
+.sheet canvas{opacity:.65}#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}#split{position:absolute;left:var(--split);height:100%;width:2px;background:white}
+.controls{justify-content:center;flex-wrap:wrap}#viewer select,.controls button{background:#292929;color:white;padding:9px 14px}#viewer option{background:#292929}
+.controls button:hover,.controls button.paint{background:#0038ff}.controls button:last-child{background:white;color:#111}

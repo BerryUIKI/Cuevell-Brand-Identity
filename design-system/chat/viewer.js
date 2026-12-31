@@ -62,3 +62,68 @@ Object.assign(actions,{
   }
 })
 restore()
+
+const viewer=$('#viewer')
+let comparing=false,zoom=1,dx=0,dy=0,masking=false,other
+function openViewer(id,compare=false){
+  active=Number(id);paint()
+  comparing=compare;zoom=1;dx=dy=0;masking=false
+  const v=byId(id),peers=versions().filter(r=>r.id!==v.id)
+  other=byId(v.parent)||peers[0]
+  if(!other)comparing=false
+  viewer.innerHTML='<div class="row">'+btn('back','Back','ArrowLeft')+'<strong>V'+id+' · '+names[v.img]+'</strong><div class="space"></div>'+
+    (peers.length?btn('toggle',comparing?'Single':'Compare','Layers'):'')+btn('exit','Close','X')+'</div>'+
+    '<div class="stage"><div class="sheet"><div class="pic" style="--pos:'+pos[v.img]+'"></div>'+
+    (comparing?'<div id="before" class="pic" style="--pos:'+pos[other.img]+'"></div><div id="split"></div>':'<canvas width="768" height="512"></canvas>')+'</div></div>'+
+    '<div class="row controls">'+btn('prev','‹')+btn('next','›')+btn('minus','−')+btn('reset','100%')+btn('plus','+')+
+    (comparing?'<select aria-label="Compare with" id="peer">'+peers.map(p=>'<option value="'+p.id+'" '+(p===other?'selected':'')+'>V'+p.id+' · '+names[p.img]+'</option>').join('')+'</select><input type="range" aria-label="Comparison split" value="50">':'<button data-a="mask">Brush mask</button>'+btn('erase','Clear'))+
+    btn('edit:'+id,'Edit V'+id,'WandSparkles')+'</div>'
+  if(!viewer.open)viewer.showModal()
+  if(comparing){
+    $('#peer').onchange=e=>$('#before').style.setProperty('--pos',pos[byId(e.target.value).img])
+    $('input[type=range]').oninput=e=>$('.sheet').style.setProperty('--split',e.target.value+'%')
+  }
+  const stage=$('.stage')
+  let drag
+  stage.onwheel=e=>{e.preventDefault();scale(e.deltaY>0?-.25:.25)}
+  stage.onpointerdown=e=>{
+    stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]
+    if(masking)stroke(e,true)
+  }
+  stage.onpointermove=e=>{
+    if(!drag)return
+    if(masking)stroke(e,false)
+    else{dx+=e.clientX-drag[0];dy+=e.clientY-drag[1];transform()}
+    drag=[e.clientX,e.clientY]
+  }
+  stage.onlostpointercapture=()=>drag=null
+}
+function stroke(e,start){
+  const c=$('canvas'),b=c.getBoundingClientRect(),ctx=c.getContext('2d')
+  const x=(e.clientX-b.left)*768/b.width,y=(e.clientY-b.top)*512/b.height
+  ctx.lineCap='round';ctx.lineWidth=34;ctx.strokeStyle='#416bff'
+  if(start){ctx.beginPath();ctx.moveTo(x,y)}
+  ctx.lineTo(x+.01,y);ctx.stroke()
+}
+function transform(){
+  $('.sheet').style.transform='translate('+dx+'px,'+dy+'px) scale('+zoom+')'
+  $('[data-a=reset]').textContent=Math.round(zoom*100)+'%'
+}
+function scale(d){zoom=Math.max(.5,Math.min(4,zoom+d));transform()}
+function step(d){
+  const v=versions(),index=v.indexOf(byId(active))
+  openViewer(v[(index+d+v.length)%v.length].id,comparing)
+}
+Object.assign(actions,{
+  view:id=>openViewer(id),compare:id=>openViewer(id,true),
+  toggle:()=>openViewer(active,!comparing),back:()=>viewer.close(),exit:()=>viewer.close(),
+  prev:()=>step(-1),next:()=>step(1),plus:()=>scale(.25),minus:()=>scale(-.25),
+  reset:()=>{zoom=1;dx=dy=0;transform()},
+  mask:()=>{masking=!masking;$('[data-a=mask]').classList.toggle('paint',masking);$('.stage').style.cursor=masking?'crosshair':'grab'},
+  erase:()=>$('canvas').getContext('2d').clearRect(0,0,768,512)
+})
+viewer.onkeydown=e=>{
+  if(e.target.matches('input,select'))return
+  if(e.key==='ArrowLeft')step(-1)
+  if(e.key==='ArrowRight')step(1)
+}

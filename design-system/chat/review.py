@@ -31,4 +31,23 @@ with sync_playwright() as pw:
     page.click("#history [data-a='chat:0']")
     assert page.locator(".batch").count()==2
     assert not errors, errors
+    page.reload()
+    page.emulate_media(color_scheme="dark")
+    page.mouse.move(1,1)
+    page.evaluate("document.fonts.ready")
+    page.screenshot(path="dark.png")
+    page.click("#results [data-a='compare:2']")
+    page.screenshot(path="compare.png")
+    page.click("[data-a=toggle]")
+    page.click("[data-a=mask]")
+    page.mouse.move(650,400)
+    page.mouse.down()
+    page.mouse.move(780,510,steps=10)
+    page.mouse.up()
+    assert page.evaluate("document.querySelector('canvas').toDataURL().length > 14000")
+    page.click("[data-a=plus]")
+    page.keyboard.press("ArrowRight")
+    assert "V3" in page.inner_text("#viewer strong")
+    page.keyboard.press("Escape")
+    assert not errors, errors
     browser.close()
