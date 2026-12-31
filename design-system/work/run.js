@@ -74,7 +74,7 @@ Object.assign(actions,{
  finish:()=>modal('Complete the demo?','<p>Simulate the remaining stages with '+labels[chosen()]+'. No actual images will be generated.</p>'+b('complete','Prepare delivery','Check','primary')),
  complete:()=>{dialog.close();s.state='Completed';save('Delivery ready');delivery()},
  review:()=>modal('Four original concepts','<div class="gallery">'+[1,0,2,3].map(art).join('')+'</div>'),
- report:()=>{const a=document.createElement('a');a.download='Sirocco-brief.txt';a.href=URL.createObjectURL(new Blob([['Cuevell Work · Simulation',s.goal,labels[chosen()],s.note,'Simulated spend '+money(spent())].join('\n')]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ report:()=>{const a=document.createElement('a');a.download='Sirocco-brief.txt';a.href=URL.createObjectURL(new Blob([['Cuevell Agent · Simulation',s.goal,labels[chosen()],s.note,'Simulated spend '+money(spent())].join('\n')]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 })
 for(let i=0;i<4;i++)actions['choose'+i]=()=>{if(chosen()!==i){s.choice=i;s.note='';s.pin=null;save('Selected '+labels[i]);run()}}
 const applyContext=actions.apply

@@ -4,6 +4,7 @@ const glyph={Home:'House',Chat:'MessageCircle',Native:'SlidersHorizontal',Canvas
 function btn(action,title,icon='',label=''){
   return '<button type="button" data-do="'+esc(action)+'" title="'+esc(title)+'">'+(icons[icon]||'')+esc(label)+'</button>'
 }
+const modeLabel=k=>k==='Work'?'Agent':k
 const modes=['Chat','Native','Canvas']
 const library=['Media','Assets','Templates']
 const data=[
@@ -45,7 +46,7 @@ function activate(id){
   $('#home').hidden=!!t;$('#detail').hidden=!t;$('#composer').hidden=!!t
   $('#tabs').innerHTML='<div class="tab '+(!t?'active':'')+'">'+btn('home','Home','House','Home')+'</div>'+tabs.map(x=>'<div class="tab '+(x===t?'active':'')+'">'+btn('tab:'+x.id,x.name,glyph[x.type],x.name.slice(0,22))+btn('closeTab:'+x.id,'Close tab','X')+'</div>').join('')
   all('nav button').forEach(b=>b.classList.toggle('active',b.dataset.do===(t?.type||'Home')))
-  if(t)$('#detail').innerHTML=btn('home','Home','ArrowLeft','Home')+'<div class="heading"><span>'+t.type+' / Preview</span><h1>'+esc(t.name)+'</h1></div>'+(t.img!=null?art(t.img):'')+'<p>'+esc(t.brief||'Workspace preview · No generation or charges.')+'</p><div id="shared"></div>'
+  if(t)$('#detail').innerHTML=btn('home','Home','ArrowLeft','Home')+'<div class="heading"><span>'+modeLabel(t.type)+' / Preview</span><h1>'+esc(t.name)+'</h1></div>'+(t.img!=null?art(t.img):'')+'<p>'+esc(t.brief||'Workspace preview · No generation or charges.')+'</p><div id="shared"></div>'
   if(t)showRefs(t)
   $('main').scrollTop=t?0:homeScroll
   $('#tabs .active').scrollIntoView({block:'nearest'})
@@ -74,8 +75,8 @@ on('create',()=>{const name=$('#body input').value.trim();if(name){projects.unsh
 on('all',()=>{showAll=!showAll;render()})
 for(const key of ['grid','list'])on(key,()=>{view=key;render()})
 $('#filter').onchange=render
-for(const key of [...modes,'Work'])on(key,()=>openTab({name:'New '+key,type:key}))
-on('new',()=>modal('New tab',[...modes,'Work'].map(k=>btn(k,k,glyph[k],k)).join('')))
+for(const key of [...modes,'Work'])on(key,()=>openTab({name:key==='Work'?'New task':'New '+key,type:key}))
+on('new',()=>modal('New tab',[...modes,'Work'].map(k=>btn(k,modeLabel(k),glyph[k],modeLabel(k))).join('')))
 on('tasks',()=>modal('Task Center',btn('item:3','Liquid forms','Clock3','Liquid forms · 3 of 5 · Preview')))
 on('theme',()=>{
   theme=({system:'light',light:'dark',dark:'system'})[theme]
@@ -92,14 +93,14 @@ on('search',()=>{
   modal('Search and commands','<input placeholder="Search creations or modes"><div id="matches"></div>')
   const input=$('#body input')
   input.oninput=()=>{
-    const items=[...modes,'Work'].map(k=>[k,k,glyph[k]]).concat(data.map(r=>['item:'+r.id,r.name,glyph[r.type]]))
+    const items=[...modes,'Work'].map(k=>[k,modeLabel(k),glyph[k]]).concat(data.map(r=>['item:'+r.id,r.name,glyph[r.type]]))
     $('#matches').innerHTML=items.filter(x=>x[1].toLowerCase().includes(input.value.toLowerCase())).map(([a,n,i])=>btn(a,n,i,n)).join('')||'No matches'
   }
   input.oninput();input.focus()
 })
 all('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icons[b.dataset.icon]))
-$('nav').innerHTML=['Home',...modes,'Work','-',...library,'Project'].map(k=>k==='-'?'<hr>':btn(k,k,glyph[k])).join('')+'<div class="space"></div>'+btn('settings','Settings','Settings')
-$('#modes').innerHTML=[['Chat','Create in conversation'],['Canvas','Arrange and refine'],['Work','Start a task','Agent']].map(([k,description,label=k])=>'<button class="mode" data-do="'+k+'">'+icons[glyph[k]]+'<div><h3>'+label+'</h3><span>'+description+'</span></div>'+icons.ArrowUpRight+'</button>').join('')
+$('nav').innerHTML=['Home',...modes,'Work','-',...library,'Project'].map(k=>k==='-'?'<hr>':btn(k,modeLabel(k),glyph[k])).join('')+'<div class="space"></div>'+btn('settings','Settings','Settings')
+$('#modes').innerHTML=[['Chat','Create in conversation'],['Canvas','Arrange and refine'],['Work','Start a task']].map(([k,description])=>'<button class="mode" data-do="'+k+'">'+icons[glyph[k]]+'<div><h3>'+modeLabel(k)+'</h3><span>'+description+'</span></div>'+icons.ArrowUpRight+'</button>').join('')
 $('#ideas').innerHTML=ideas.map(([name,img],i)=>'<button data-do="idea:'+i+'">'+art(img)+'<strong>'+name+'</strong></button>').join('')
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-do]')

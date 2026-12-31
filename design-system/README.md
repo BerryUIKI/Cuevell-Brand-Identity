@@ -10,7 +10,7 @@ Working reference for design and engineering. The [brand](../index.html) has its
 | [Chat](chat/index.html) | Compare, branch, reuse | Preserve thread drafts and source history. |
 | [Native](native/index.html) | Select a batch, restore, edit | Keep draft values until explicit restore. Reject incompatible inputs. |
 | [Canvas](canvas/index.html) | Select, mask, inspect lineage | Finish an image without wiring. Keep execution internals hidden. |
-| [Work](work/index.html) | Review plan, approve, inspect delivery | Scope memory. Independently verify budget and action consent. |
+| [Agent](work/index.html) | Review plan, approve, inspect delivery | Scope memory. Independently verify budget and action consent. |
 | [Creative Library](library/index.html) | Inspect versions and references | Share selected media by identity. Leave unrelated conversations unchanged. |
 | [Models](desktop/index.html#overview) | Pick, configure, review cost | Retain prompt and dimensions. Require explicit payer selection and block on lost access. |
 | [Settings](desktop/index.html#general) | Search, adjust, confirm, restore | Share quick and full preferences. Exclude secrets and paid grants from restore. |

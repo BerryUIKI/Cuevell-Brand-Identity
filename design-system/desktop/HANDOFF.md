@@ -17,7 +17,7 @@ Prices, hardware, models and compatibility are illustrative. The draft is fixed.
 - Follow the system by default. Allow restrained accents, three densities, independent interface zoom, accessibility, shortcut profiles and optional session restoration. Custom wallpaper and theme editing are later work. Start on Home with lazy restoration. Keep ordinary preferences immediate and confirm sensitive changes.
 - English, simplified and traditional Chinese, Japanese. Keep interface, AI responses and prompt language separate.
 - Shared identity, local profiles and credentials isolated. Standard, Privacy First and Local Only modes. Central scoped permissions, inspectable memory, explicit integrations and optional telemetry off by default. Separate sign-out, local reset, service profile removal and unified account deletion.
-- Local backups and validated restore. Creative Workspace Transfer is long-term. Do not restore paid authorizations or secrets. No near-term cloud synchronization or hosted Work execution.
+- Local backups and validated restore. Creative Workspace Transfer is long-term. Do not restore paid authorizations or secrets. No near-term cloud synchronization or hosted Agent execution.
 - Stable first, Beta and Nightly reserved. Independent component versions, reviewed installs, rollback, no forced restart while creating. In-app and native notifications, quiet hours, private previews. Local troubleshooting first, optional redacted AI assistance later. Developer Mode and Labs are independent and off by default. Offer a skippable What's New.
 - About uses official brand artwork, release/build details, licenses, support and the exact clickable attribution [Created by BerryUIKI](https://berryuiki.com/). The attribution is implemented in About.
 

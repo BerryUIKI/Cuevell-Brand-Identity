@@ -18,14 +18,14 @@ function modal(title,body){
 const names=['Sirocco · Summer campaign','Material studies','Coastal editorial']
 function shell(id,html){
  page=id
- $('nav').innerHTML=[['new','New Work','Plus'],['home','Overview','Grid2X2'],['tasks','Task center','List'],['memory','Memory','BookOpen'],['schedule','Scheduled','Clock3']].map(([a,t,i])=>b(a,t,i,a==='new'?'primary':a===id?'active':'')).join('')+'<small>Recent</small>'+b('resume','Sirocco · Summer')+b('sample1','Material studies')+b('sample2','Coastal editorial')
+ $('nav').innerHTML=[['new','New task','Plus'],['home','Overview','Grid2X2'],['tasks','Task center','List'],['memory','Memory','BookOpen'],['schedule','Scheduled','Clock3']].map(([a,t,i])=>b(a,t,i,a==='new'?'primary':a===id?'active':'')).join('')+'<small>Recent</small>'+b('resume','Sirocco · Summer')+b('sample1','Material studies')+b('sample2','Coastal editorial')
  $('main').innerHTML='<div class="wrap">'+html+'</div>'
  $('main').scrollTop=0
 }
 function home(){
  shell('home','<div class="hero">'+icons.Sparkles+'<h1>What are we working on?</h1><p>Start with a goal, or pick up where you left off.</p></div>'+
- '<div class="composer"><textarea id="goal" aria-label="Work goal" placeholder="Describe your goal, references and deliverables…"></textarea><div class="row">'+b('context','Context','Plus')+select('mode',['Guided','Auto','Autonomous'],s.mode)+'<span></span>'+b('plan','Plan work','ArrowUp','primary')+'</div></div>'+
- '<div class="row section"><h2>Recent work</h2><span></span>'+b('tasks','View all','ChevronRight')+'</div><div class="tiles">'+names.map((n,i)=>'<button class="tile" data-do="'+(i?'sample'+i:'resume')+'">'+art([1,0,3][i])+'<div><h3>'+n+'</h3><div class="row"><small>'+[s.state,'Completed','Schedule preview'][i]+'</small><span></span>'+icons.ArrowUpRight+'</div></div></button>').join('')+'</div>')
+ '<div class="composer"><textarea id="goal" aria-label="Agent goal" placeholder="Describe your goal, references and deliverables…"></textarea><div class="row">'+b('context','Context','Plus')+select('mode',['Guided','Auto','Autonomous'],s.mode)+'<span></span>'+b('plan','Plan work','ArrowUp','primary')+'</div></div>'+
+ '<div class="row section"><h2>Recent tasks</h2><span></span>'+b('tasks','View all','ChevronRight')+'</div><div class="tiles">'+names.map((n,i)=>'<button class="tile" data-do="'+(i?'sample'+i:'resume')+'">'+art([1,0,3][i])+'<div><h3>'+n+'</h3><div class="row"><small>'+[s.state,'Completed','Schedule preview'][i]+'</small><span></span>'+icons.ArrowUpRight+'</div></div></button>').join('')+'</div>')
 }
 const sources=['Sirocco · Brand brief','Coastal studies · 4 images','Archive · Editorial direction']
 function context(){

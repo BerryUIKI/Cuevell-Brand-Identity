@@ -10,7 +10,7 @@ pages.providers=()=>title('Providers','Choose who handles the next cloud request
 pages.credits=()=>title('Credits & usage','This month · Sample balances',b('go:providers','Providers'))+
  '<div class="tiles">'+[['Available','12,480'],['Reserved','120'],['Settled','400']].map(([label,n])=>card(label,'<h1>'+n+'</h1>Cuevell Credits')).join('')+'</div>'+
  card('Monthly spending limit',row('Cuevell Credits',b('limit','Edit limit'),'520 settled or reserved / '+(s.limit||2000))+
- '<progress value="520" max="'+(s.limit||2000)+'"></progress><p>New reservations above the limit are blocked. Work still requires separate budget and action approval.</p>')+
+ '<progress value="520" max="'+(s.limit||2000)+'"></progress><p>New reservations above the limit are blocked. Agent still requires separate budget and action approval.</p>')+
  card('Activity',row('Portrait batch','120 reserved','Awaiting settlement')+row('Product studies','400 settled','10 images'))+
  card('Other accounts',row('CowBot',s.linked?'$18.20 available':'Unlinked','Independent ledger · No credit transfers')+row('Direct provider','Billed externally'))
 Object.assign(act,{

@@ -9,7 +9,7 @@ function toggle(id,label,checked){
  return '<label class="line"><input type="checkbox" id="'+id+'" '+(checked?'checked':'')+'>'+label+'</label>'
 }
 function memory(){
- shell('memory','<h1>Memory</h1><p class="goal">Review the preferences available to Work. Temporary tasks skip this list.</p><div class="split"><div class="card"><h2>Creative preferences</h2>'+prefs.entries.map((t,i)=>t?'<div class="line">'+toggle('mem'+i,esc(t),!prefs.off.includes(i))+'<div class="row"><small>'+['Sirocco · Project','Product studies · Asset','Personal · Creative'][i]+'</small><span></span>'+b('change'+i,'Edit')+b('delete'+i,'Delete')+'</div></div>':'').join('')+b('defaults','Restore examples','History')+'</div><div class="card side"><h3>Suggestion settings</h3>'+toggle('suggestions','Suggest reusable workflows',prefs.suggestions)+'<p>Suggestions never run paid actions or change your files.</p><hr><h3>Storage</h3><p>Local to this browser. No cloud sync.</p></div></div>')
+ shell('memory','<h1>Memory</h1><p class="goal">Review the preferences available to Agent. Temporary tasks skip this list.</p><div class="split"><div class="card"><h2>Creative preferences</h2>'+prefs.entries.map((t,i)=>t?'<div class="line">'+toggle('mem'+i,esc(t),!prefs.off.includes(i))+'<div class="row"><small>'+['Sirocco · Project','Product studies · Asset','Personal · Creative'][i]+'</small><span></span>'+b('change'+i,'Edit')+b('delete'+i,'Delete')+'</div></div>':'').join('')+b('defaults','Restore examples','History')+'</div><div class="card side"><h3>Suggestion settings</h3>'+toggle('suggestions','Suggest reusable workflows',prefs.suggestions)+'<p>Suggestions never run paid actions or change your files.</p><hr><h3>Storage</h3><p>Local to this browser. No cloud sync.</p></div></div>')
  prefs.entries.forEach((t,i)=>{
   if(!t)return
   $('#mem'+i).onchange=e=>{prefs.off=e.target.checked?prefs.off.filter(n=>n!==i):prefs.off.concat(i);storePrefs()}
@@ -26,7 +26,7 @@ function schedule(){
 }
 function tasks(){
  const state=prefs.schedule?'Scheduled':'Off'
- shell('tasks','<div class="title"><h1>Task center</h1><span></span>'+b('activity','Activity','History','outline')+b('new','New Work','Plus','primary')+'</div><div class="split"><div><div class="card"><h2>All work</h2>'+names.map((n,i)=>row(art([1,0,3][i])+'<div>'+n+'<br><small>'+[s.state,'Completed',state][i]+'</small></div>',b(['resume','sample1','schedule'][i],'Open','ChevronRight'))).join('')+'</div><div class="card"><h3>Local activity</h3>'+s.log.slice(0,4).map(m=>row(icons.CircleCheck+esc(m),'')).join('')+'</div></div><div><div class="card side"><h3>Background settings</h3>'+toggle('priority','Prioritize manual creation',prefs.priority)+toggle('quiet','Do not disturb',prefs.quiet)+'<p>Preview only. No GPU jobs or system notifications.</p></div><div class="card side"><h3>Next schedule</h3><p>Coastal editorial</p><p>'+(prefs.schedule?prefs.repeat+' · '+prefs.time:'Preview disabled')+'</p>'+b('schedule','Manage schedule','Clock3','outline')+'</div></div></div>')
+ shell('tasks','<div class="title"><h1>Task center</h1><span></span>'+b('activity','Activity','History','outline')+b('new','New task','Plus','primary')+'</div><div class="split"><div><div class="card"><h2>All work</h2>'+names.map((n,i)=>row(art([1,0,3][i])+'<div>'+n+'<br><small>'+[s.state,'Completed',state][i]+'</small></div>',b(['resume','sample1','schedule'][i],'Open','ChevronRight'))).join('')+'</div><div class="card"><h3>Local activity</h3>'+s.log.slice(0,4).map(m=>row(icons.CircleCheck+esc(m),'')).join('')+'</div></div><div><div class="card side"><h3>Background settings</h3>'+toggle('priority','Prioritize manual creation',prefs.priority)+toggle('quiet','Do not disturb',prefs.quiet)+'<p>Preview only. No GPU jobs or system notifications.</p></div><div class="card side"><h3>Next schedule</h3><p>Coastal editorial</p><p>'+(prefs.schedule?prefs.repeat+' · '+prefs.time:'Preview disabled')+'</p>'+b('schedule','Manage schedule','Clock3','outline')+'</div></div></div>')
  for(const id of ['quiet','priority'])$('#'+id).onchange=e=>{prefs[id]=e.target.checked;storePrefs()}
 }
 Object.assign(actions,{tasks,memory,schedule,sample2:schedule,
@@ -36,7 +36,7 @@ Object.assign(actions,{tasks,memory,schedule,sample2:schedule,
   Object.assign(prefs,{time:$('#time').value,repeat:$('#repeat').value,budget:+$('#budget').value,schedule:$('#enabled').checked})
   storePrefs();tasks()
  },
- activity:()=>modal('Work activity','<p>Sirocco · '+s.state+'</p>'+s.log.map(t=>row(icons.Check+esc(t),'')).join('')+b('center','Task center','List')),
+ activity:()=>modal('Agent activity','<p>Sirocco · '+s.state+'</p>'+s.log.map(t=>row(icons.Check+esc(t),'')).join('')+b('center','Task center','List')),
  center:()=>{dialog.close();tasks()}
 })
 home()

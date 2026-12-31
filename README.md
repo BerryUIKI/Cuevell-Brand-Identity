@@ -98,7 +98,7 @@ Use system fonts for Chinese and other missing glyphs. Restore normal tracking f
 
 ## 04 / Applications and voice
 
-- **Desktop** — let the artwork carry color. Keep Chat, Native and Canvas equally legible. Work has a separate entry. The [interactive study](studies/type-01/index.html) demonstrates typography only.
+- **Desktop** — let the artwork carry color. Keep Chat, Native and Canvas equally legible. Agent has a separate entry. The [interactive study](studies/type-01/index.html) demonstrates typography only.
 - **Website** — lead with one direct headline, one example and one clear next action. Use blue for a single phrase. Give artwork an uninterrupted field.
 - **Social and release images** — show a recognizable result first. Place a small mark in a clear corner and keep the title readable in a thumbnail. Avoid decorative paper textures.
 - **Writing** — name the action, its scope and its consequence. Prefer “Send 3 images to Canvas” to “Sync now”. State the payer, maximum cost and pending steps before approval. Never imply that an uncertain remote job has stopped billing.

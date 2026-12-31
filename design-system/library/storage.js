@@ -15,7 +15,7 @@ Object.assign(actions,{
  connect:()=>modal('Share an Omera selection?','<p>Preview access to 3 images in Coastal archive. Only the sample selection is shared. No permission to delete originals.</p>'+button('allow','Allow preview','Check','primary')),
  allow:()=>{state.connected=true;panel.close();save();omera()},
  disconnect:()=>{state.connected=false;save('Disconnected · Source unchanged');omera()},
- remote:i=>modal(photos[i],photo(+i)+row('Source','Omera · Read only')+row('Target',select('target',['Native','Chat','Canvas','Work']))+'<p>Preview only · No external app or model will run.</p>'+button('handoff','Preview handoff','ArrowUpRight','primary')),
+ remote:i=>modal(photos[i],photo(+i)+row('Source','Omera · Read only')+row('Target',select('target',['Native','Chat','Canvas','Agent']))+'<p>Preview only · No external app or model will run.</p>'+button('handoff','Preview handoff','ArrowUpRight','primary')),
  handoff:()=>modal('Handoff preview','<p>'+$('#target').value+' would receive one image reference. No prompt, seed or supported model metadata is available. No file copied.</p>'),
  import:()=>modal('Import preview','<p>Compare handling options before importing. This study never opens your file system.</p>'+select('method',['Link in place','Managed copy','Temporary input'],state.method)+'<p>Links depend on the original file. A copy uses library storage. Temporary input is excluded from the permanent gallery.</p>'+button('remember','Save preference','','primary')),
  remember:()=>{state.method=$('#method').value;panel.close();save('Import preference · '+state.method)}

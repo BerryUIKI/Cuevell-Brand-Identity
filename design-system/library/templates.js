@@ -4,7 +4,7 @@ const templates=[
  ['Product on stone','Workflow',0,'Input image → isolate bottle → compose → upscale'],
  ['Light variations','Custom Tool',2,'Choose a lighting reference and generate four variations.'],
  ['Architectural study','Canvas',9,'Three frames · cover, detail and setting'],
- ['Summer campaign','Work',4,'Brief → concepts → selection → final delivery']]
+ ['Summer campaign','Agent',4,'Brief → concepts → selection → final delivery']]
 function templatesPage(){
  shell('templates',title('Templates',button('editor','Edit prompt','BookOpen','primary'))+'<div class="row controls" id="kinds"></div><div class="tiles section" id="library"></div>')
  function show(k){

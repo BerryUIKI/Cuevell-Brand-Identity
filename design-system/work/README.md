@@ -1,6 +1,6 @@
-# Work · Desktop study 01
+# Agent · Desktop study 01
 
-Open [Work](index.html) directly in Edge. Start in a fresh browser profile to follow the default Sirocco story. The theme follows the system until overridden. The sample keeps one editable task, local preferences and a short activity history in this browser. Starting another plan asks before replacing an existing run.
+Open [Agent](index.html) directly in Edge. Start in a fresh browser profile to follow the default Sirocco story. The theme follows the system until overridden. The sample keeps one editable task, local preferences and a short activity history in this browser. Starting another plan asks before replacing an existing run.
 
 ## Walkthrough
 

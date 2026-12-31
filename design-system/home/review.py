@@ -13,6 +13,14 @@ with sync_playwright() as pw:
     assert p.locator("#modes [data-do=Work] h3").inner_text()=="Agent"
     assert p.locator("nav [data-do=Native]").is_visible()
     assert p.locator(".card").count()==8
+    p.select_option("#filter", label="Agent")
+    assert p.locator(".card").count()==1
+    p.select_option("#filter", label="All types")
+    p.keyboard.press("Control+k")
+    p.fill("#body input","Agent")
+    p.click("#matches button")
+    assert "Agent / Preview" in p.inner_text("#detail")
+    p.click("[data-do=home]")
     p.click('[data-do=list]')
     p.click('[data-do=all]')
     assert p.locator(".card").count()==9
