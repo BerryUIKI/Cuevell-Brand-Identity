@@ -6,9 +6,9 @@ Open [Models](index.html#overview) or [Settings](index.html#general) from the fu
 
 ## Review checkpoint
 
-The sixteen Models scenes and twelve Settings sections are available for owner review. Try selecting Still with the sample reference, pausing a pack, pinning runtime 2.0 with Depth tools, unlinking the selected payer and restoring appearance preferences. Inspect [About](about1440.png) for attribution.
+The owner approved the sixteen Models scenes and twelve Settings sections at 8d103f1 for visual design. Try selecting Still with the sample reference, pausing a pack, pinning runtime 2.0 with Depth tools, unlinking the selected payer and restoring appearance preferences. Inspect [About](about1440.png) for attribution.
 
-Run `python review.py` here with Playwright and Edge. Set `BROWSER=chrome` for Chrome. Set `CAPTURE=1` to replace fifteen PNGs. Chrome checks cover navigation at 960 px dark and 1440 px light, selected state transitions and horizontal layout. Edge rerun and owner visual approval remain open.
+Run `python review.py` here with Playwright and Edge. Set `BROWSER=chrome` for Chrome. Set `CAPTURE=1` to replace fifteen PNGs. Chrome checks cover navigation at 960 px dark and 1440 px light, selected state transitions and horizontal layout. Edge verification remains open. Visual approval does not establish production readiness.
 
 Prices, hardware, models and compatibility are illustrative. The draft is fixed. Browser preferences and queue state are simulated. Language choices do not translate this study. Account, notification, permission, update and engine controls preview intent only. No credentials, remote catalogs, installs, inference, payment or production changes. Validate packs and service behavior separately before release.
 
