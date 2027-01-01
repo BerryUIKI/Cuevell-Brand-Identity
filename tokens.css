@@ -20,3 +20,9 @@
 }
 [data-theme="light"]{color-scheme:light}
 [data-theme="dark"]{color-scheme:dark}
+:root{
+  --cv-card:20px;
+  --cv-control:12px;
+  --cv-grid-gap:18px;
+  --cv-header:48px;
+}

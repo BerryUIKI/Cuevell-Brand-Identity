@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="light"><meta charset="utf-8"><title>Cuevell Product Design System 1.0</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+@page{size:1440px 900px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:21px/1.5 var(--ui);background:#ddd}
+article{width:1440px;height:900px;padding:62px 72px;background:var(--panel);color:var(--text);position:relative;break-after:page}
+header,footer{display:flex;align-items:center;gap:16px;font:17px var(--data)}
+header img{width:34px}
+footer{position:absolute;bottom:44px;left:72px;right:72px;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
+h1,h2{font:740 58px/1.1 var(--display);letter-spacing:-.05em;margin:48px 0 32px}
+h1{font-size:108px;margin-top:144px}
+p{color:var(--secondary);margin:10px 0 32px}
+main{display:grid;grid-template-columns:394px 1fr;gap:54px;align-items:center;height:688px}
+main img{width:100%;height:630px;object-fit:contain}
+a{color:var(--focus)}
+.cover{background:var(--deep);color:white}
+.cover img{filter:brightness(0) invert(1)}
+.cover footer{border-color:#ffffff55}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.sample{padding:26px;border:1px solid var(--line);border-radius:var(--cv-card);margin-bottom:18px}
+button,input{font:500 18px var(--ui);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:var(--cv-control);padding:12px 20px}
+button:first-child{background:var(--text);color:var(--panel)}
+button:disabled{opacity:.45}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+i{display:block;height:70px;border-radius:10px;margin-bottom:12px}
+@media screen{article{margin:22px auto}}
+</style>
+<article class="cover"><header><img src="../assets/mark-primary.svg"> CUEVELL　 /　DESKTOP</header><h1>Product<br>Design System</h1>Version 1.0　 ·　 Interaction and implementation guide</article>
+<article><header>01　 /　 FOUNDATIONS</header><h2>Color and typography</h2><div class="cols">
+<div><i style="background:var(--blue)"></i>Cuevell blue　#0038FF<p>Use for focus and selection on light surfaces. Dark mode uses #86A3FF for focus.</p><b>Manrope　700–800</b><p>Display titles at 32 px. Use 20 px for section headings.</p></div>
+<div><i style="background:var(--deep)"></i>Deep　#08086B<p>Reserve for brand applications. Keep the creative workspace neutral so artwork carries the color.</p><b>Geist　400–600</b><p>Body at 14 px with 1.5 line height. Navigation and helpers at 13 px.</p></div>
+<div><i style="background:var(--ink)"></i>Ink　#111111<p>Use semantic foreground and panel tokens in the interface. System appearance is the default.</p><b>Geist Mono　400–500</b><p>Use for identifiers, dimensions and precise data. Always include units.</p></div></div></article>
+<article data-theme="dark"><header>02　 /　 COMPONENTS</header><h2>Controls and feedback</h2><div class="cols">
+<div><div class="sample"><button>Apply</button> <button>Cancel</button></div><b>Actions</b><p>Use one filled primary action per decision. Name the consequence. Escape cancels a dialog and restores focus.</p><button disabled>Generate</button><p>Add a prompt to enable generation.</p></div>
+<div><div class="sample"><input type="search" aria-label="Find a setting" placeholder="Find a setting"></div><b>Search</b><p>Filter labels and descriptions. A clear action returns focus to the field and restores all results.</p><b>Loading</b><p>Keep other tabs usable. Announce the workspace being opened.</p></div>
+<div><div class="sample">No matches found.<br><button>Clear search</button></div><b>Recovery</b><p>Identify the failed operation. Retry only that operation. Preserve drafts in other tabs.</p><b>Geometry</b><p>Use 12 px control corners, 20 px cards and an 18 px grid gap. Show a 2 px focus outline.</p></div></div></article>
+<script>
+const pages=[
+ ['Home','home/light','Offer Chat, Canvas and Agent in that order. Keep Native on the rail and in search.','Open without a project. Let people skip the introduction and return to recent work.'],
+ ['Chat','chat/light','Keep the active thread and its draft together. Branching preserves the original conversation.','Send only selected references. Starting another conversation resets its creations drawer.'],
+ ['Canvas','canvas/board','Expose actions for the current selection. An image edit must be possible without connecting nodes.','Preserve source revisions. Show lineage on demand and retain a path back to the original.'],
+ ['Native','native/light','Keep model, reference and dimensions explicit. Restore a previous setup only on request.','Explain incompatible inputs before generation. Switching views preserves the draft.'],
+ ['Agent','work/plan','Show the goal, project scope and estimated cost before execution. Keep temporary tasks out of memory.','Budget consent and permission to act are separate. A denied transfer must leave the brief intact.'],
+ ['Library','library/media','Use one identity per asset. Keep versions and generation history reachable from selection.','Share only the chosen media. Preserve unrelated threads and expose missing files clearly.'],
+ ['Models','desktop/overview','Show source, supported inputs and price units before selection. Preserve prompts and dimensions.','Keep local engines optional. Review dependencies and isolate managed installations.'],
+ ['Usage','desktop/credits1440','Distinguish available, reserved and settled amounts. Show the payer before approval.','Linking an account never changes the payer. Losing access blocks requests until the user chooses again.'],
+ ['Settings','desktop/appearance1440','Share values with quick settings. Apply ordinary preferences immediately and confirm sensitive changes.','Keep interface zoom independent of canvas scale. Restore only validated non-sensitive preferences.'],
+ ['Privacy','desktop/privacy1440','Show the active profile and scope of each permission. Start with telemetry disabled.','Local Only blocks cloud requests. Exclude credentials and spending authorizations from backups.']
+]
+for(const [name,path,rule,test] of pages){
+ document.body.insertAdjacentHTML('beforeend','<article><header>03　 /　 DESKTOP</header><main><div><h2>'+name+'</h2><b>Interaction</b><p>'+rule+'</p><b>Acceptance</b><p>'+test+'</p></div><img alt="'+name+' study" src="'+path+'.png"></main></article>')
+}
+document.querySelectorAll('article').forEach((el,i)=>el.insertAdjacentHTML('beforeend','<footer>Cuevell　 /　 Product Design System　1.0 <span>'+String(i+1).padStart(2,'0')+'</span></footer>'))
+</script></html>

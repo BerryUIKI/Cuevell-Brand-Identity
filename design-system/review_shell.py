@@ -19,6 +19,9 @@ with sync_playwright() as pw:
         page.locator("section").get_by_role("button", name=name, exact=True).click()
         return view(name)
 
+    page.click("#welcome button")
+    page.reload()
+    assert not page.is_visible("#welcome")
     home = view("Home")
     home.locator("#modes [data-do=Work]").click()
     view("Agent").locator("#goal").fill("Test draft")
@@ -27,6 +30,13 @@ with sync_playwright() as pw:
     view("Settings").locator('a[href="#appearance"]').click()
     view("Settings").locator("#theme").select_option("Dark")
     page.wait_for_selector("html[data-theme=dark]")
+    for name, selector in [("Settings", "#find"), ("Models", "#query")]:
+        frame = switch(name)
+        if name == "Models":
+            frame.locator('nav a[href="#explore"]').click()
+        frame.locator(selector).fill("zzzzzz")
+        frame.get_by_text("Clear search").click()
+        assert frame.locator(selector).input_value() == ""
     agent = switch("Agent")
     assert agent.locator("#goal").input_value() == "Test draft"
     assert agent.locator("html").get_attribute("data-theme") == "dark"
@@ -37,5 +47,12 @@ with sync_playwright() as pw:
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
     page.get_by_label("Close Agent").click()
     assert not page.locator('iframe[title="Agent"]').count()
+    page.route("**/work/index.html*", lambda route: route.abort())
+    page.click("#places")
+    page.locator("section").get_by_text("Agent").click()
+    page.wait_for_selector("#recover:visible", timeout=8000)
+    page.unroute("**/work/index.html*")
+    page.click("#recover")
+    view("Agent")
     assert not errors, errors
     browser.close()

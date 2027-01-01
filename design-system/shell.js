@@ -5,7 +5,7 @@ const destinations={
 }
 const find=q=>document.querySelector(q)
 const frames=new Map()
-const picker=find('dialog')
+const picker=find('#switcher')
 let current,theme='system'
 try{theme=localStorage.getItem('cuevell.shell.theme')||theme}catch{}
 function send(frame,data){
@@ -44,8 +44,20 @@ function tabs(){
  }
  find('.current').scrollIntoView({block:'nearest',inline:'nearest'})
 }
+const notice=find('aside')
+function report(frame){
+ if(frames.get(current)!==frame)return
+ const failed=frame.dataset.failed
+ notice.hidden=!!frame.dataset.ready
+ find('aside h1').textContent=(failed?'Could not open ':'Opening ')+frame.title
+ find('aside p').textContent=failed?'Keep the complete checkout together and retry. Other tabs remain open.':''
+ find('#recover').hidden=!failed
+}
 function openPlace(id,section,record=true){
- if(!Object.hasOwn(destinations,id))return
+ if(!Object.hasOwn(destinations,id)){
+  if(typeof id!=='string')return
+  return openPlace('home')
+ }
  picker.close()
  current=id
  const folder=['settings','models'].includes(id)?'desktop':id
@@ -55,8 +67,15 @@ function openPlace(id,section,record=true){
   frame.title=destinations[id][0]
   frame.src=folder+'/index.html?workspace='+id+(id==='settings'?'#general':'')
   frames.set(id,frame)
+  setTimeout(()=>{
+   if(frames.get(id)===frame&&!frame.dataset.ready){
+    frame.dataset.failed='yes'
+    report(frame)
+   }
+  },5000)
   find('main').append(frame)
  }
+ report(frame)
  frame.dataset.section=section||''
  for(const other of frames.values())other.hidden=other!==frame
  if(frame.dataset.ready)send(frame,{theme,section})
@@ -70,6 +89,7 @@ window.addEventListener('message',event=>{
  if(!frame||!data?.cuevell)return
  if(data.ready){
   frame.dataset.ready='yes'
+  report(frame)
   send(frame,{theme,section:frame.dataset.section})
  }else if(!frame.hidden){
   if(data.open)openPlace(data.open,data.section)
@@ -92,3 +112,14 @@ const initial=location.hash.slice(1)
 appearance(theme)
 openPlace('home',undefined,false)
 if(initial)openPlace(initial)
+find('#recover').onclick=()=>{
+ const frame=frames.get(current)
+ frame.remove()
+ frames.delete(current)
+ openPlace(current,frame.dataset.section)
+}
+const welcome=find('#welcome')
+try{
+ if(!initial&&!localStorage.getItem('cuevell.welcome'))welcome.showModal()
+ welcome.onclose=()=>{try{localStorage.setItem('cuevell.welcome','seen')}catch{}}
+}catch{}
