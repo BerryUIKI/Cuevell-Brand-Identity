@@ -1,6 +1,10 @@
-# Cuevell Product Design System · Desktop review
+# Cuevell Product Design System · Desktop 1.0
 
-Working reference for design and engineering. The [brand](../index.html) has its own release cycle. Open each study from a full checkout. Sample state is local to each study.
+[Open the connected Desktop](index.html) · [Design guide](product.html) · [Landscape PDF](Cuevell-Product-Design-System-1.0.pdf)
+
+Run `python review_shell.py` in this directory with Chrome and Playwright. Run `python export_product.py` to regenerate the guide. The Open menu mounts each study on demand. Switching tabs preserves session drafts. Closing a tab discards unsaved edits. Each standalone study remains usable independently.
+
+Design reference for engineering. The [brand](../index.html) has its own release cycle. Open each study from a full checkout. Sample state is local to each study.
 
 ## Product surfaces and acceptance
 
@@ -31,4 +35,4 @@ Use [tokens.css](../tokens.css) and [Home icons](home/icons.js). Manrope carries
 
 ## Review gates
 
-Run [Desktop review](desktop/HANDOFF.md) and each study’s walkthrough. Check focus, cancellation, translations, contrast, zoom, offline operation and failure recovery before acceptance. Production validation requires device, account, permission and ledger evidence. Visual approval, versioned publication and the landscape book remain open.
+Run [Desktop 1.0](desktop/HANDOFF.md) and each study’s walkthrough. Check focus, cancellation, translations, contrast, zoom, offline operation and failure recovery before acceptance. Production validation requires device, account, permission and ledger evidence. The owner approved Models and Settings visuals. Production release requires a separate review.
