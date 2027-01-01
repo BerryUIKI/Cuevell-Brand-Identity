@@ -19,6 +19,24 @@ function go(id){dialog.close();if(location.hash==='#'+id)render();else location.
 const menus={overview:['Overview','Grid2X2'],explore:['Explore','Search'],mine:['My models','Box'],providers:['Providers','Layers'],credits:['Credits & usage','CircleUserRound'],packs:['Starter packs','Sparkles'],engines:['Engines','PanelsTopLeft'],addons:['Extensions','Plus'],downloads:['Downloads','ArrowUp'],versions:['Dependencies','History'],monitor:['Resources','SlidersHorizontal']}
 const settings={},pages={},act={go,close:()=>dialog.close()}
 let page
+function filterResults(input,items,container){
+ const query=input.value.trim().toLowerCase()
+ for(const item of items){
+  const terms=item.hash?settingIndex[item.hash.slice(1)]:''
+  item.hidden=!(item.textContent+' '+terms).toLowerCase().includes(query)
+ }
+ container.querySelector('.empty')?.remove()
+ if(items.some(item=>!item.hidden))return
+ const empty=document.createElement('div')
+ empty.className='empty'
+ empty.innerHTML='<p role="status">No matches found.</p><button class="outline">Clear search</button>'
+ empty.querySelector('button').onclick=()=>{
+  input.value=''
+  input.dispatchEvent(new Event('input',{bubbles:true}))
+  input.focus()
+ }
+ container.append(empty)
+}
 function render(){
  const id=location.hash.slice(1)
  page=Object.hasOwn(pages,id)?id:'overview'
@@ -28,7 +46,10 @@ function render(){
  const nav=$('nav'),pos=nav.scrollTop
  nav.innerHTML=(set?'<input id="find" type="search" placeholder="Find a setting" aria-label="Find a setting">':'')+Object.entries(menu).map(([k,[t,i,g]])=>(g?'<small>'+g+'</small>':k==='packs'?'<small>Local AI</small>':'')+'<a href="#'+k+'" class="'+(page===k?'active':'')+'">'+(icons[i]||'')+t+'</a>').join('')
  nav.scrollTop=pos
- if(set)$('#find').oninput=e=>all('nav a,nav small').forEach(a=>a.hidden=!(a.textContent+' '+(a.hash?settingIndex[a.hash.slice(1)]:'')).toLowerCase().includes(e.target.value.toLowerCase()))
+ if(set)$('#find').oninput=e=>{
+  all('nav small').forEach(label=>label.hidden=!!e.target.value.trim())
+  filterResults(e.target,all('nav a'),nav)
+ }
  $('main').innerHTML='<div class="wrap">'+pages[page]()+'</div>'
  applyPreferences()
  $('main').scrollTop=0
@@ -62,4 +83,6 @@ pages.model=()=>{
  return title(name,'Cuevell Official · '+desc,b('go:explore','Browse all')+b('select:'+i,'Select model','primary'))+'<div class="assetDetail">'+pic(img)+card('Model overview',row('Generation',i===3?'Text only':'Text & image')+row('Reference images',i===3?'Unsupported':'Up to 4')+row('Resolution','512–2048 px')+row('Version','v1.2')+billingSummary()+row('Cuevell list price',cost+' Credits / image')+'<p>Sample capabilities for layout review.</p>'+b('go:versions','Review versions'))+'</div>'
 }
 document.addEventListener('change',e=>{if(e.target.id==='origin'){origin=e.target.value;render()}})
-document.addEventListener('input',e=>{if(e.target.id==='query')all('.tile,.card .line').forEach(n=>n.hidden=!n.textContent.toLowerCase().includes(e.target.value.toLowerCase()))})
+document.addEventListener('input',e=>{
+ if(e.target.id==='query')filterResults(e.target,all('.tile,.card .line'),$('.wrap'))
+})

@@ -50,3 +50,4 @@ progress{width:100%;accent-color:var(--focus)} .tile p{margin:0} @media(max-widt
 *,*::before,*::after{box-sizing:border-box}
 @media(min-width:900px){.tiles:has(>.card),.tiles:has([data-a^="pack:"]){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card h2:has(img){display:flex;align-items:center;gap:12px}
+.empty{margin:18px 0;color:var(--secondary)}

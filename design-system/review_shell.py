@@ -30,6 +30,13 @@ with sync_playwright() as pw:
     view("Settings").locator('a[href="#appearance"]').click()
     view("Settings").locator("#theme").select_option("Dark")
     page.wait_for_selector("html[data-theme=dark]")
+    for name, selector in [("Settings", "#find"), ("Models", "#query")]:
+        frame = switch(name)
+        if name == "Models":
+            frame.locator('nav a[href="#explore"]').click()
+        frame.locator(selector).fill("zzzzzz")
+        frame.get_by_text("Clear search").click()
+        assert frame.locator(selector).input_value() == ""
     agent = switch("Agent")
     assert agent.locator("#goal").input_value() == "Test draft"
     assert agent.locator("html").get_attribute("data-theme") == "dark"
