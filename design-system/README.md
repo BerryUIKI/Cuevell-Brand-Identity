@@ -36,3 +36,5 @@ Use [tokens.css](../tokens.css) and [Home icons](home/icons.js). Manrope carries
 ## Review gates
 
 Run [Desktop 1.0](desktop/HANDOFF.md) and each study’s walkthrough. Check focus, cancellation, translations, contrast, zoom, offline operation and failure recovery before acceptance. Production validation requires device, account, permission and ledger evidence. The owner approved Models and Settings visuals. Production release requires a separate review.
+
+See the [engineering handoff](ENGINEERING.md) for application gaps, review links and verification steps.
