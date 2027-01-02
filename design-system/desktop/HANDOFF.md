@@ -1,5 +1,7 @@
 # Cuevell Desktop handoff · Models and Settings
 
+> For the next Desktop revision, follow the [interaction handoff](../ENGINEERING.md#next-desktop-revision). Existing prototypes and the PDF preserve the approved visual direction and earlier navigation.
+
 Continue on `design/models-settings` in BerryUIKI/Cuevell-Brand-Identity. Preserve the cumulative creative studies. See the [Product Design System](../README.md) for review criteria.
 
 Open [Models](index.html#overview) or [Settings](index.html#general) from the full checkout. Use a fresh browser profile for defaults.

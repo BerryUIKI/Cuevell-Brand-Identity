@@ -1,5 +1,7 @@
 # Cuevell Product Design System · Desktop 1.0
 
+> For the next Desktop revision, follow the [interaction handoff](ENGINEERING.md#next-desktop-revision). Existing prototypes and the PDF preserve the approved visual direction and earlier navigation.
+
 [Open the connected Desktop](index.html) · [Design guide](product.html) · [Landscape PDF](Cuevell-Product-Design-System-1.0.pdf)
 
 Run `python review_shell.py` in this directory with Chrome and Playwright. Run `python export_product.py` to regenerate the guide. The Open menu mounts each study on demand. Switching tabs preserves session drafts. Closing a tab discards unsaved edits. Each standalone study remains usable independently.
