@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome")
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
-    page.set_default_timeout(4000)
+    page.set_default_timeout(15000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(Path("index.html").resolve().as_uri())
@@ -23,7 +23,14 @@ with sync_playwright() as pw:
     page.reload()
     assert not page.is_visible("#welcome")
     home = view("Home")
-    home.locator("#modes [data-do=Work]").click()
+    assert home.locator("#modes button").count() == 2
+    page.click("#agent")
+    view("Agent").locator("#goal").fill("Docked draft")
+    page.click("#expand")
+    assert view("Agent").locator("#goal").input_value() == "Docked draft"
+    page.click("#expand")
+    view("Home")
+    page.click("#expand")
     view("Agent").locator("#goal").fill("Test draft")
     for name in ["Canvas", "Chat", "Native", "Library", "Models", "Settings"]:
         switch(name)

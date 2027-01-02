@@ -99,8 +99,8 @@ on('search',()=>{
   input.oninput();input.focus()
 })
 all('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icons[b.dataset.icon]))
-$('nav').innerHTML=['Home',...modes,'Work','-',...library,'Project'].map(k=>k==='-'?'<hr>':btn(k,modeLabel(k),glyph[k])).join('')+'<div class="space"></div>'+btn('settings','Settings','Settings')
-$('#modes').innerHTML=[['Chat','Create in conversation'],['Canvas','Arrange and refine'],['Work','Start a task']].map(([k,description])=>'<button class="mode" data-do="'+k+'">'+icons[glyph[k]]+'<div><h3>'+modeLabel(k)+'</h3><span>'+description+'</span></div>'+icons.ArrowUpRight+'</button>').join('')
+$('nav').innerHTML=['Home','Chat','Canvas','-',...library,'Project'].map(k=>k==='-'?'<hr>':btn(k,modeLabel(k),glyph[k])).join('')+'<div class="space"></div>'+btn('settings','Settings','Settings')
+$('#modes').innerHTML=[['Chat','Generate or edit an image'],['Canvas','Arrange and refine']].map(([k,description])=>'<button class="mode" data-do="'+k+'">'+icons[glyph[k]]+'<div><h3>'+modeLabel(k)+'</h3><span>'+description+'</span></div>'+icons.ArrowUpRight+'</button>').join('')
 $('#ideas').innerHTML=ideas.map(([name,img],i)=>'<button data-do="idea:'+i+'">'+art(img)+'<strong>'+name+'</strong></button>').join('')
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-do]')
