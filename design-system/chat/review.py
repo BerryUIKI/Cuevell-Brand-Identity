@@ -8,19 +8,21 @@ with sync_playwright() as pw:
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(Path("index.html").resolve().as_uri())
+    page.click("#history [data-a='chat:1']")
     page.evaluate("document.fonts.ready")
     assert not page.is_visible("#results")
     page.screenshot(path="light.png")
     page.click(".top [data-a=right]")
     page.reload()
+    page.click("#history [data-a='chat:1']")
     assert page.is_visible("#results")
     page.click(".top [data-a=right]")
     assert not page.is_visible("#results")
     page.click(".top [data-a=right]")
-    page.click("#history [data-a='chat:1']")
+    page.click("#history [data-a='chat:2']")
     assert page.locator(".batch button").count()==1
     assert not errors, errors
-    page.click("#history [data-a='chat:0']")
+    page.click("#history [data-a='chat:1']")
     page.fill("textarea","Edit the second image")
     page.click("#send")
     assert "V2" in page.inner_text("#refs")
@@ -32,10 +34,11 @@ with sync_playwright() as pw:
     page.click("#results [data-a='pick:2']")
     page.click("#results [data-a='branch:2']")
     assert page.locator(".batch").count()==1
-    page.click("#history [data-a='chat:0']")
+    page.click("#history [data-a='chat:1']")
     assert page.locator(".batch").count()==2
     assert not errors, errors
     page.reload()
+    page.click("#history [data-a='chat:1']")
     page.emulate_media(color_scheme="dark")
     page.mouse.move(1,1)
     page.evaluate("document.fonts.ready")
@@ -63,6 +66,7 @@ with sync_playwright() as pw:
     for width in [1280,1024,820]:
         page.set_viewport_size({"width":width,"height":720})
         page.reload()
+        page.evaluate("switchChat(1)")
         assert page.is_visible("#results")== (width>1150)
         if width<=1150:
             page.click(".top [data-a=right]")
