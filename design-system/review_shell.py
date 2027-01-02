@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome")
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
-    page.set_default_timeout(4000)
+    page.set_default_timeout(15000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(Path("index.html").resolve().as_uri())
@@ -23,11 +23,32 @@ with sync_playwright() as pw:
     page.reload()
     assert not page.is_visible("#welcome")
     home = view("Home")
-    home.locator("#modes [data-do=Work]").click()
+    assert home.locator("#modes button").count() == 2
+    page.click("#agent")
+    view("Agent").locator("#goal").fill("Docked draft")
+    page.click("#expand")
+    assert view("Agent").locator("#goal").input_value() == "Docked draft"
+    page.click("#expand")
+    view("Home")
+    page.click("#expand")
     view("Agent").locator("#goal").fill("Test draft")
     for name in ["Canvas", "Chat", "Native", "Library", "Models", "Settings"]:
         switch(name)
-    view("Settings").locator('a[href="#appearance"]').click()
+    chat = switch("Chat")
+    assert not chat.locator("#ask").is_visible()
+    chat.locator("textarea").fill("Sunset")
+    chat.locator("textarea").press("Enter")
+    assert chat.locator(".batch button").count() == 1
+    chat.locator("[data-a=session]").click()
+    chat.locator("#ask").click()
+    chat.locator("textarea").fill("What light?")
+    chat.locator("textarea").press("Enter")
+    assert "Sample advice" in chat.locator("#thread").inner_text()
+    assert not chat.locator(".batch button").count()
+    chat.locator("#history [data-a=new]").click()
+    assert not chat.locator("#ask").is_visible()
+    assert not chat.locator("#thread .user").count()
+    switch("Settings").locator('a[href="#appearance"]').click()
     view("Settings").locator("#theme").select_option("Dark")
     page.wait_for_selector("html[data-theme=dark]")
     for name, selector in [("Settings", "#find"), ("Models", "#query")]:

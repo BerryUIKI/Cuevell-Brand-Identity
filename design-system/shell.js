@@ -6,6 +6,7 @@ const destinations={
 const find=q=>document.querySelector(q)
 const frames=new Map()
 const picker=find('#switcher')
+let docked=false,previous='home'
 let current,theme='system'
 try{theme=localStorage.getItem('cuevell.shell.theme')||theme}catch{}
 function send(frame,data){
@@ -35,6 +36,7 @@ function tabs(){
    close.onclick=()=>{
     frames.get(id).remove()
     frames.delete(id)
+    if(id==='work'){docked=false;layout()}
     if(current===id)openPlace('home')
     else tabs()
    }
@@ -59,6 +61,8 @@ function openPlace(id,section,record=true){
   return openPlace('home')
  }
  picker.close()
+ if(current && current!=='work')previous=current
+ if(id==='work')docked=false
  current=id
  const folder=['settings','models'].includes(id)?'desktop':id
  let frame=frames.get(id)
@@ -77,7 +81,7 @@ function openPlace(id,section,record=true){
  }
  report(frame)
  frame.dataset.section=section||''
- for(const other of frames.values())other.hidden=other!==frame
+ layout()
  if(frame.dataset.ready)send(frame,{theme,section})
  document.title=frame.title+' · Cuevell'
  if(record&&location.hash!=='#'+id)location.hash=id
@@ -96,6 +100,29 @@ window.addEventListener('message',event=>{
   if(data.theme)appearance(data.theme)
  }
 })
+function layout(){
+ const full=current==='work'
+ for(const [id,frame] of frames)frame.hidden=id!==current&&!(id==='work'&&docked)
+ find('main').classList.toggle('docked',docked)
+ find('#agent').setAttribute('aria-pressed',String(docked||full))
+ find('#expand').hidden=!docked&&!full
+ find('#expand').textContent=full?'Dock':'Expand'
+}
+find('#agent').onclick=()=>{
+ if(current==='work')return openPlace(previous)
+ if(!frames.has('work')){
+  const source=current
+  openPlace('work',undefined,false)
+  openPlace(source,undefined,false)
+ }
+ docked=!docked
+ layout()
+}
+find('#expand').onclick=()=>{
+ if(current!=='work')return openPlace('work')
+ docked=true
+ openPlace(previous)
+}
 find('#places').innerHTML=icons.Grid2X2+' Open'
 find('#places').onclick=()=>picker.showModal()
 find('#preferences').innerHTML=icons.Settings

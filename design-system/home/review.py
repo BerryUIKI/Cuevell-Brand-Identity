@@ -9,9 +9,9 @@ with sync_playwright() as pw:
     p.goto(Path("index.html").resolve().as_uri())
     p.evaluate("document.fonts.ready")
     p.screenshot(path="light.png")
-    assert p.locator("#modes h3").all_text_contents()==["Chat","Canvas","Agent"]
-    assert p.locator("#modes [data-do=Work] h3").inner_text()=="Agent"
-    assert p.locator("nav [data-do=Native]").is_visible()
+    assert p.locator("#modes h3").all_text_contents()==["Chat","Canvas"]
+    assert not p.locator("#modes [data-do=Work]").count()
+    assert not p.locator("nav [data-do=Native]").count()
     assert p.locator(".card").count()==8
     p.select_option("#filter", label="Agent")
     assert p.locator(".card").count()==1

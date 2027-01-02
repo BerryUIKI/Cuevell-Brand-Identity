@@ -30,7 +30,7 @@ function addTurn(){
   const n=parseInt($('#count').value),base=versions().length
   const start=/sunset|golden|warm/i.test(ask)?1:/twilight|evening|blue hour/i.test(ask)?3:/mist|fog/i.test(ask)?2:ref?(ref.img+1)%4:0
   const items=Array.from({length:n},(_,i)=>({img:(start+i)%4,id:base+i+1,parent:ref?.id,model:$('#model').value,ratio:$('#ratio').value}))
-  if(!t.turns.length)t.name=ask.slice(0,32)
+  if(!t.independent&&!t.turns.length)t.name=ask.slice(0,32)
   t.turns.push({ask,ref,masked:!!t.mask,items,answer:'Sample preview · '+(ref?'Based on V'+ref.id+'. ':'')+'The original stays in your library.'})
   t.mask=null;t.ref=null;t.draft='';active=base+1
   paint();restore();$('#feed').scrollTop=$('#feed').scrollHeight
@@ -39,7 +39,13 @@ $('#composer').onsubmit=e=>{
   e.preventDefault()
   const t=chat(),s=t.draft?.trim()
   if(!s)return
-  if(!t.ref&&versions().length&&/second|image 2|第二张/i.test(s)){
+  if(t.askOnly){
+    t.turns.push({ask:s,items:[],answer:'Sample advice · Try a warmer key light and softer shadows to separate the arch from the background.'})
+    t.draft=''
+    paint();restore();$('#feed').scrollTop=$('#feed').scrollHeight
+    return
+  }
+  if(!t.independent&&!t.ref&&versions().length&&/second|image 2|第二张/i.test(s)){
     if(t.turns.length>1)return actions.ref()
     const v=versions()[1]
     if(!v)return actions.ref()
@@ -50,6 +56,19 @@ $('#composer').onsubmit=e=>{
   }else addTurn()
 }
 Object.assign(actions,{
+  continue:id=>{
+    const v=byId(id)
+    modal('Continue in Session',photo(v,'view:'+id)+'<p>'+esc(v.model)+' · '+esc(v.ratio)+'</p>'+btn('transfer:'+id,'New Session','Plus')+chats.map((c,i)=>c.independent||c.ref?'':btn('transfer:'+id+'-'+i,c.name)).join(''))
+  },
+  transfer:key=>{
+    const [id,index]=key.split('-')
+    const ref=structuredClone(byId(id))
+    if(index) switchChat(index)
+    else actions.session()
+    chat().ref=ref
+    chat().askOnly=false
+    paint();restore()
+  },
   confirm:addTurn,
   unmask:()=>{chat().mask=null;restore()},
   clear:()=>{chat().ref=null;chat().mask=null;restore()},

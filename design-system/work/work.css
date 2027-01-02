@@ -81,3 +81,4 @@ progress{width:100%;accent-color:var(--focus);height:10px}
 .card hr{border:none;border-top:1px solid var(--line);margin:16px 0}
 #entry{margin:14px 0;border:1px solid var(--line);padding:10px;border-radius:12px}
 @media(max-height:850px){main{padding-top:26px}.hero{margin-top:0}.section{margin-top:22px}.card{padding:16px}.line{padding:11px 0}}
+@media(max-width:540px){nav,footer{display:none}main{inset:0;padding:18px}.hero h1{font-size:22px}.row,.composer .row{flex-wrap:wrap}.tiles{grid-template-columns:1fr}.wrap,.composer,textarea{min-width:0;max-width:100%}}
